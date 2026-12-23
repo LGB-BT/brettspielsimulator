@@ -32,7 +32,7 @@ npm run dev
 ## Start
 
 - **Regal:** Schachtel anklicken, dann zeigt sie Deckel, Spielerzahl und Beschreibung.
-- **Klassiker** (Vier in einer Reihe, Mühle, Dame, Ludo): mit Regelprüfung, gegen den Computer, an einem Gerät oder live. Codes dieser Partien beginnen mit P.
+- **Klassiker** (Vier in einer Reihe, Mühle, Dame): mit Regelprüfung, gegen den Computer, an einem Gerät oder live. Codes dieser Partien beginnen mit P.
 - **Unsere Spiele** (Schattenwacht, Haldenhelden): kooperative Kampagnen an einem Gerät, freie Plätze übernimmt der Computer. [Mehr dazu](src/house-games/README.md)
 - **Am 3D-Tisch:** Spielpakete ohne Regelprüfung. Eigene Pakete als ZIP-Datei oder Ordner auf die Seite ziehen.
 - **Lizenz-Schild:** Kommt aus `license.spdx` im Manifest. `LicenseRef-Eigenkreation` erscheint als „Eigenkreation“.

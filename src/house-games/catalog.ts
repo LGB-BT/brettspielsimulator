@@ -1,11 +1,10 @@
 import dame from './covers/dame.svg?no-inline'
 import haldenhelden from './covers/haldenhelden.svg?no-inline'
-import ludo from './covers/ludo.svg?no-inline'
 import muehle from './covers/muehle.svg?no-inline'
 import schattenwacht from './covers/schattenwacht.svg?no-inline'
 import vier from './covers/vier.svg?no-inline'
 
-export type HouseGameId = 'vier' | 'muehle' | 'dame' | 'ludo' | 'schattenwacht' | 'haldenhelden'
+export type HouseGameId = 'vier' | 'muehle' | 'dame' | 'schattenwacht' | 'haldenhelden'
 
 export interface HouseGame {
   id: HouseGameId
@@ -55,17 +54,6 @@ export const houseGames: readonly HouseGame[] = [
     modes: 'Gegen den Computer, zu zweit an einem Gerät oder live',
     color: '#262b28',
     cover: dame,
-  },
-  {
-    id: 'ludo',
-    group: 'classic',
-    title: 'Ludo',
-    players: '2 bis 4 Personen',
-    duration: 'ca. 30 Min.',
-    tagline: 'Würfeln, rausziehen, rauswerfen. Wer alle vier Figuren ins Ziel bringt, gewinnt.',
-    modes: 'Mit Computergegnern, an einem Gerät oder live',
-    color: '#c03a2a',
-    cover: ludo,
   },
   {
     id: 'schattenwacht',

@@ -5,20 +5,8 @@ import { Logic } from './logic.js'
    ein Ansichts-Objekt o = { act, sel, colors, fresh, preview }.
    ================================================================ */
 export const Boards = (function () {
-  var MA = Logic.ludo.MA, MM = Logic.muehle.M;
+  var MM = Logic.muehle.M;
 
-  function pips(v) {
-    var P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
-    return P[v] || [];
-  }
-  function dieSvg(cx, cy, size, v, extra) {
-    var h = size / 2, q = size * 0.27, r = size * 0.09;
-    var out = '<g transform="translate(' + cx + ' ' + cy + ')"><g' + (extra || '') + '>';
-    out += '<rect x="' + -h + '" y="' + -h + '" width="' + size + '" height="' + size + '" rx="' + size * 0.18 + '" fill="var(--card)" stroke="var(--wood-line)" stroke-width="3"/>';
-    if (v) pips(v).forEach(function (p) { out += '<circle cx="' + p[0] * q + '" cy="' + p[1] * q + '" r="' + r + '" fill="var(--card-ink)"/>'; });
-    else out += '<text x="0" y="' + size * 0.14 + '" text-anchor="middle" font-family="var(--f-display)" font-size="' + size * 0.42 + '" fill="var(--card-ink)">?</text>';
-    return out + '</g></g>';
-  }
   function holePath(cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0Z'; }
 
   /* ---------------- Vier in einer Reihe ---------------- */
@@ -104,56 +92,5 @@ export const Boards = (function () {
     return out + '</svg>';
   }
 
-  /* ---------------- Ludo ---------------- */
-  var MCOL = ['red', 'blue', 'green', 'yellow'];
-  function ludo(s, o) {
-    var P = function (xy) { return [40 + xy[0] * 60, 40 + xy[1] * 60]; };
-    var out = '<svg class="board" viewBox="0 0 680 680" role="img" aria-label="Spielbrett Ludo">';
-    out += '<rect x="0" y="0" width="680" height="680" rx="26" fill="var(--wood)" stroke="var(--wood-2)" stroke-width="8"/>';
-    var pts = MA.track.map(P).map(function (p) { return p.join(','); }).join(' ');
-    out += '<polygon points="' + pts + '" fill="none" stroke="var(--wood-line)" stroke-width="5" stroke-linejoin="round"/>';
-    var used = {}; s.colors.forEach(function (c) { used[c] = true; });
-    MA.track.forEach(function (xy, k) {
-      var p = P(xy), startOf = k % 10 === 0 ? k / 10 : -1;
-      var fill = startOf >= 0 ? 'color-mix(in srgb, var(--' + MCOL[startOf] + ') 78%, var(--field))' : 'var(--field)';
-      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" fill="' + fill + '" stroke="var(--wood-line)" stroke-width="3"/>';
-    });
-    for (var c = 0; c < 4; c++) {
-      var tint = 'color-mix(in srgb, var(--' + MCOL[c] + ') ' + (used[c] ? 42 : 16) + '%, var(--field))';
-      MA.goal[c].forEach(function (xy) { var p = P(xy); out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" fill="' + tint + '" stroke="var(--wood-line)" stroke-width="3"/>'; });
-      MA.house[c].forEach(function (xy) { var p = P(xy); out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" fill="' + tint + '" stroke="var(--wood-line)" stroke-width="3"/>'; });
-    }
-    var posOf = function (pl, i, q) {
-      var color = s.colors[pl];
-      if (q < 0) return P(MA.house[color][i]);
-      if (q >= 40) return P(MA.goal[color][q - 40]);
-      return P(MA.track[Logic.ludo.abs(color, q)]);
-    };
-    if (s.last && s.last.t === 'move' && !o.preview && s.last.from >= 0) {
-      var lp = posOf(s.last.by, s.last.piece, s.last.from);
-      out += '<circle cx="' + lp[0] + '" cy="' + lp[1] + '" r="13" fill="none" stroke="var(--wood-line)" stroke-width="3" stroke-dasharray="4 4"/>';
-    }
-    var movable = o.movable || [];
-    s.pieces.forEach(function (arr, pl) {
-      arr.forEach(function (q, i) {
-        var p = posOf(pl, i, q), col = 'var(--' + MCOL[s.colors[pl]] + ')';
-        var mv = movable.indexOf(i) >= 0 && pl === s.turn;
-        out += '<g transform="translate(' + p[0] + ' ' + p[1] + ')">';
-        if (mv) out += '<circle class="pulse" r="27" fill="none" stroke="var(--stone-l)" stroke-width="5"/>';
-        out += '<circle r="18" cy="3" fill="rgb(0 0 0 / .3)"/><circle r="18" fill="' + col + '" stroke="color-mix(in srgb, ' + col + ' 55%, #000)" stroke-width="3"/>' +
-          '<circle r="7" cx="-4" cy="-4" fill="rgb(255 255 255 / .4)"/>';
-        if (s.last && s.last.t === 'move' && s.last.by === pl && s.last.piece === i && !o.preview) out += '<circle r="22" fill="none" stroke="var(--card-ink)" stroke-width="2"/>';
-        if (mv && o.act) out += '<circle class="hit" data-piece="' + i + '" r="30" fill="transparent"/>';
-        out += '</g>';
-      });
-    });
-    var dv = s.dice || (s.last && s.last.value) || 0;
-    var canRoll = o.act && s.phase === 'roll' && (s.winner === null || s.winner === undefined);
-    out += '<g' + (canRoll ? ' class="hit" data-dice="1"' : '') + '>';
-    if (canRoll) out += '<circle class="pulse" cx="340" cy="340" r="58" fill="none" stroke="var(--stone-l)" stroke-width="5"/>';
-    out += dieSvg(340, 340, 76, dv, o.rolled ? ' class="roll"' : '') + '</g>';
-    return out + '</svg>';
-  }
-
-  return { vier: vier, muehle: muehle, dame: dame, ludo: ludo, dieSvg: dieSvg, pips: pips, MCOL: MCOL };
+  return { vier: vier, muehle: muehle, dame: dame };
 })();

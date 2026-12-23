@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Logic } from '../src/house-games/classics/logic.js'
 import { createMatchCode, formatMatchCode, matchHash, parseMatchCode } from '../src/house-games/classics/match-code.ts'
 import { classicRules, createMatch, isMatchView, MatchGuest, MatchHost, type ClassicId, type MatchProblem, type MatchView } from '../src/house-games/classics/match.ts'
 import { parseCode } from '../src/net/invite.ts'
@@ -12,10 +11,10 @@ afterEach(() => {
 })
 const settle = () => new Promise((resolve) => setTimeout(resolve, 10))
 
-function openMatch(game: ClassicId, seats = 2) {
-  const record = createMatch('PABCD2345', game, 'mittel', Array.from({ length: seats }, (_, seat) => ({ type: 'human' as const, name: seat === 0 ? 'Anna' : '' })), 0)
+function openMatch(game: ClassicId) {
+  const record = createMatch('PABCD2345', game, 'mittel', ['Anna', ''].map((name) => ({ type: 'human' as const, name })), 0)
   const saved = vi.fn()
-  const host = new MatchHost(record, { save: saved, onView: () => {}, roll: () => 6 })
+  const host = new MatchHost(record, { save: saved, onView: () => {} })
   cleanups.push(() => host.close())
   let isOpen = true
   function guest(token: string) {
@@ -88,23 +87,12 @@ describe('Live-Partie der Klassiker', () => {
     expect(host.view.state).toEqual(before)
   })
 
-  it('würfelt beim Gastgeber', async () => {
-    const { host, guest } = openMatch('ludo')
-    const bert = guest(tokens.bert)
-    await settle()
-    bert.client.join('Bert')
-    await settle()
-    expect(host.play(0, 0)).toBe(true)
-    expect(host.view.state).toMatchObject({ dice: 6, phase: 'move' })
-  })
-
   it('gibt nach einem Abbruch den eigenen Platz zurück und verrät keine Schlüssel', async () => {
-    const { host, guest, setOpen } = openMatch('ludo', 3)
+    const { host, guest, setOpen } = openMatch('vier')
     const bert = guest(tokens.bert)
     const cleo = guest(tokens.cleo)
     await settle()
     bert.client.join('Bert')
-    cleo.client.join('Cleo')
     await settle()
     setOpen(false)
     bert.cut()
@@ -136,8 +124,7 @@ describe('Live-Partie der Klassiker', () => {
 })
 
 describe('Prüfung empfangener Stände', () => {
-  const logic = { vier: Logic.fourInARow, muehle: Logic.muehle, dame: Logic.dame, ludo: Logic.ludo }
-  const viewOf = (game: ClassicId, state: MatchView['state'], players: number): MatchView => ({
+  const viewOf = (game: ClassicId, state: MatchView['state'], players = 2): MatchView => ({
     game,
     level: 'mittel',
     seats: Array.from({ length: players }, () => ({ type: 'human', name: '<b>', isTaken: true, isPresent: true })),
@@ -146,26 +133,26 @@ describe('Prüfung empfangener Stände', () => {
     revision: 1,
   })
 
-  it.each([['vier', 2], ['muehle', 2], ['dame', 2], ['ludo', 2], ['ludo', 4]] as const)('nimmt jeden Stand echter Partien an: %s mit %i', (game, players) => {
+  it.each(['vier', 'muehle', 'dame'] as const)('nimmt jeden Stand echter Partien an: %s', (game) => {
     let seed = 7
     const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647
     for (let round = 0; round < 15; round++) {
-      let state = classicRules[game].init(players)
+      let state = classicRules[game].init(2)
       for (let step = 0; step < 600 && state.winner === null; step++) {
         const moves = classicRules[game].moves(state)
-        const move = moves[Math.floor(random() * moves.length)]
-        state = logic[game].apply(state, game === 'ludo' && state.phase === 'roll' ? { t: 'roll', value: 1 + Math.floor(random() * 6) } : move)
-        if (!isMatchView(JSON.parse(JSON.stringify(viewOf(game, state, players))))) throw new Error(JSON.stringify(state))
+        state = classicRules[game].apply(state, moves[Math.floor(random() * moves.length)])
+        if (!isMatchView(JSON.parse(JSON.stringify(viewOf(game, state))))) throw new Error(JSON.stringify(state))
       }
     }
   })
 
   it('weist Markup, fremde Felder und falsche Bretter ab', () => {
     const state = classicRules.vier.init(2)
-    expect(isMatchView(viewOf('vier', state, 2))).toBe(true)
+    expect(isMatchView(viewOf('vier', state))).toBe(true)
+    expect(isMatchView(viewOf('vier', state, 3))).toBe(false)
     for (const change of [{ last: '"><img src=x>' }, { script: 1 }, { board: [1] }, { board: null }, { turn: 2 }, { winner: 'x' }, { line: { constructor: '<' } }]) {
-      expect(isMatchView({ ...viewOf('vier', state, 2), state: { ...state, ...change } }), JSON.stringify(change)).toBe(false)
+      expect(isMatchView({ ...viewOf('vier', state), state: { ...state, ...change } }), JSON.stringify(change)).toBe(false)
     }
-    expect(isMatchView({ ...viewOf('vier', state, 2), game: 'toString' })).toBe(false)
+    expect(isMatchView({ ...viewOf('vier', state), game: 'toString' })).toBe(false)
   })
 })

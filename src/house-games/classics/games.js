@@ -3,8 +3,6 @@ import { Boards } from './boards.js'
 import { Logic } from './logic.js'
 
 const catalog = Object.fromEntries(houseGames.map((game) => [game.id, game]))
-const ludoColors = { 2: [0, 2], 3: [0, 1, 2], 4: [0, 1, 2, 3] }
-const ludoColorNames = ['Rot', 'Blau', 'Grün', 'Gelb']
 const stones = { colors: ['stone-l', 'stone-d'], colorNames: ['Weiß', 'Schwarz'] }
 
 /** Regeln, Brett und Farben der Klassiker. Titel und Schachtelfarbe stehen im Katalog. */
@@ -46,23 +44,10 @@ export const classics = {
       'Wer keinen Zug mehr hat, verliert. Nach 50 Damenzügen ohne Schlagen gibt es Remis.',
     ],
   },
-  ludo: {
-    ...catalog.ludo,
-    logic: Logic.ludo,
-    board: Boards.ludo,
-    rules: [
-      'Mit einer 6 kommt eine Figur aus dem Haus auf das Startfeld. Das ist dann Pflicht.',
-      'Nach einer 6 wird noch einmal gewürfelt.',
-      'Stehen alle Figuren im Haus, hast du drei Versuche für eine 6.',
-      'Das Startfeld muss geräumt werden, solange noch Figuren im Haus warten.',
-      'Wer auf eine gegnerische Figur trifft, wirft sie zurück ins Haus. Eigene Figuren blockieren.',
-      'Ins Ziel geht es nur mit passender Augenzahl, im Ziel wird nicht übersprungen.',
-    ],
-  },
 }
 
 /** Name der Farbe eines Platzes, z. B. „Rot“. */
-export const colorName = (game, players, seat) => (game === 'ludo' ? ludoColorNames[ludoColors[players][seat]] : classics[game].colorNames[seat])
+export const colorName = (game, seat) => classics[game].colorNames[seat]
 
 /** CSS-Variable der Farbe eines Platzes, z. B. „red“. */
-export const colorVariable = (game, players, seat) => (game === 'ludo' ? Boards.MCOL[ludoColors[players][seat]] : classics[game].colors[seat])
+export const colorVariable = (game, seat) => classics[game].colors[seat]

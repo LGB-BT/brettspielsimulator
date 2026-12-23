@@ -14,7 +14,8 @@ const swatch = (variable) => `<span class="swatch" style="--c:var(--${variable})
 /* ---------------- Gespeicherte Partien ---------------- */
 
 const localKey = (game) => `partie-${game}`
-const liveMatches = () => store('live-partien') ?? []
+/** Partien von Spielen, die es nicht mehr gibt, fallen weg. */
+const liveMatches = () => (store('live-partien') ?? []).filter(({ game }) => Object.hasOwn(classics, game))
 const liveMatch = (code) => liveMatches().find((match) => match.code === code)
 /** Neueste zuerst. Mehr als zehn hebt der Browser nicht auf. */
 const saveLive = (match) => store('live-partien', [match, ...liveMatches().filter(({ code }) => code !== match.code)].slice(0, 10))
@@ -54,15 +55,13 @@ export function openClassic(app, game) {
 
 function defaultSetup(game) {
   const saved = store(`einrichtung-${game}`)
-  if (saved?.seats?.length === 4) return saved
-  return { mode: 'ai', players: 4, level: 'mittel', side: 0, names: ['', ''], ownName: store('spitzname') ?? '', seats: [0, 1, 2, 3].map((seat) => ({ name: '', type: seat === 0 ? 'human' : 'ai' })) }
+  if (saved?.names?.length === 2) return saved
+  return { mode: 'ai', level: 'mittel', side: 0, names: ['', ''], ownName: store('spitzname') ?? '' }
 }
 
 function showSetup(root, game, onStart) {
   const setup = defaultSetup(game)
   const info = classics[game]
-  const isPair = game !== 'ludo'
-  const count = () => (isPair ? 2 : setup.players)
   const save = () => store(`einrichtung-${game}`, setup)
 
   const choice = (name, options, label) =>
@@ -71,7 +70,7 @@ function showSetup(root, game, onStart) {
       .join('')}</div>`
   const nameField = (bind, placeholder, value, label) => `<input class="input" data-bind="${bind}" maxlength="20" autocomplete="off" aria-label="${esc(label)}" placeholder="${esc(placeholder)}" value="${esc(value)}">`
 
-  function pairFields() {
+  function playerFields() {
     if (setup.mode === 'local') {
       const seats = [0, 1].map((seat) => {
         const color = info.colorNames[seat]
@@ -82,26 +81,6 @@ function showSetup(root, game, onStart) {
     const sides = info.colorNames.map((color, seat) => [seat, color + (seat === 0 ? ' (beginnt)' : '')])
     return `<div class="field"><span class="label">Du spielst</span>${choice('side', sides, 'Deine Farbe')}</div>
       <div class="field"><span class="label">Dein Spitzname</span>${nameField('ownName', 'Du', setup.ownName, 'Dein Spitzname')}</div>`
-  }
-
-  function groupFields() {
-    const isLive = setup.mode === 'live'
-    let seats = ''
-    for (let seat = 0; seat < count(); seat++) {
-      const { type, name } = setup.seats[seat]
-      const color = colorName(game, count(), seat)
-      const isOwn = isLive && seat === 0
-      const nameInput = isOwn
-        ? nameField('ownName', color, setup.ownName, 'Dein Spitzname')
-        : isLive
-          ? `<span class="note">${type === 'ai' ? 'Computer' : 'Platz für einen Mitspieler'}</span>`
-          : nameField(`seats.${seat}.name`, type === 'ai' ? `Computer ${color}` : color, name, `Name für ${color}`)
-      const select = `<select class="input" data-bind="seats.${seat}.type" aria-label="Wer spielt ${color}?">
-        <option value="human"${type === 'human' ? ' selected' : ''}>${isLive ? 'Mitspieler' : 'Mensch'}</option><option value="ai"${type === 'ai' ? ' selected' : ''}>Computer</option></select>`
-      seats += `<div class="seat">${swatch(colorVariable(game, count(), seat))}${nameInput}${isOwn ? '<span class="note">Du</span>' : select}</div>`
-    }
-    return `<div class="field"><span class="label">Anzahl Spieler</span>${choice('players', [[2, '2'], [3, '3'], [4, '4']], 'Anzahl Spieler')}</div>
-      <div class="field"><span class="label">Plätze</span><div class="seats">${seats}</div></div>`
   }
 
   function resumeList() {
@@ -118,7 +97,6 @@ function showSetup(root, game, onStart) {
   }
 
   function render() {
-    const hasComputer = isPair ? setup.mode === 'ai' : setup.seats.slice(0, count()).some(({ type }, seat) => type === 'ai' && !(setup.mode === 'live' && seat === 0))
     root.innerHTML = `<section class="setup wrap">
       <div class="cover" style="--lid:${info.color}"><img src="${info.cover}" alt=""></div>
       <form>
@@ -129,8 +107,8 @@ function showSetup(root, game, onStart) {
         </div>
         ${resumeList()}
         <div class="field"><span class="label">Spielweise</span>${choice('mode', [['ai', 'Gegen Computer'], ['local', 'Ein Gerät'], ['live', 'Live']], 'Spielweise')}</div>
-        ${isPair ? pairFields() : groupFields()}
-        ${hasComputer ? `<div class="field"><span class="label">Stärke des Computers</span>${choice('level', [['leicht', 'Leicht'], ['mittel', 'Mittel'], ['schwer', 'Schwer']], 'Stärke des Computers')}</div>` : ''}
+        ${playerFields()}
+        ${setup.mode === 'ai' ? `<div class="field"><span class="label">Stärke des Computers</span>${choice('level', [['leicht', 'Leicht'], ['mittel', 'Mittel'], ['schwer', 'Schwer']], 'Stärke des Computers')}</div>` : ''}
         ${setup.mode === 'live' ? '<p class="note">Du bekommst einen Link zum Verschicken. Die Partie läuft in deinem Browser, lass sie also offen, solange ihr spielt.</p>' : ''}
         <div class="actions"><button class="btn primary" type="submit">${setup.mode === 'live' ? 'Live-Partie eröffnen' : 'Partie starten'}</button></div>
         <details class="rules"><summary>Regeln</summary><ul>${info.rules.map((rule) => `<li>${rule}</li>`).join('')}</ul></details>
@@ -139,13 +117,6 @@ function showSetup(root, game, onStart) {
 
   function seatsFromSetup() {
     const ownName = setup.ownName.trim()
-    if (!isPair) {
-      return setup.seats.slice(0, count()).map(({ type, name }, seat) => {
-        if (setup.mode === 'live' && seat === 0) return { type: 'human', name: ownName }
-        if (type === 'ai') return { type, name: (setup.mode !== 'live' && name.trim()) || 'Computer' }
-        return { type, name: setup.mode === 'live' ? '' : name.trim() }
-      })
-    }
     if (setup.mode === 'local') return setup.names.map((name) => ({ type: 'human', name: name.trim() }))
     const other = setup.mode === 'ai' ? { type: 'ai', name: 'Computer' } : { type: 'human', name: '' }
     const own = { type: 'human', name: ownName || (setup.mode === 'ai' ? 'Du' : '') }
@@ -157,9 +128,7 @@ function showSetup(root, game, onStart) {
     if (!button) return
     const { choice: name, value, act, forget } = button.dataset
     if (name) {
-      setup[name] = name === 'players' || name === 'side' ? Number(value) : value
-      // Beim Wechsel der Spielweise passende Mitspieler vorschlagen.
-      if (name === 'mode' && !isPair) setup.seats.forEach((seat, index) => (seat.type = index === 0 || value !== 'ai' ? 'human' : 'ai'))
+      setup[name] = name === 'side' ? Number(value) : value
       save()
       render()
       root.querySelector(`[data-choice="${name}"][data-value="${value}"]`)?.focus()
@@ -171,14 +140,13 @@ function showSetup(root, game, onStart) {
     }
     if (act === 'resume') onStart({ ...store(localKey(game)), game })
   }
-  root.oninput = root.onchange = (event) => {
+  root.oninput = (event) => {
     const { bind } = event.target.dataset ?? {}
     if (!bind) return
     const path = bind.split('.')
     const last = path.pop()
     path.reduce((value, key) => value[key], setup)[last] = event.target.value
     save()
-    if (event.type === 'change' && event.target.tagName === 'SELECT') render()
   }
   root.onsubmit = (event) => {
     event.preventDefault()
@@ -186,7 +154,7 @@ function showSetup(root, game, onStart) {
     const seats = seatsFromSetup()
     if (setup.mode === 'live') {
       const code = createMatchCode()
-      const record = createMatch(code, game, setup.level, seats, isPair ? setup.side : 0)
+      const record = createMatch(code, game, setup.level, seats, setup.side)
       saveLive({ code, game, record })
       location.hash = matchHash(code)
       return
@@ -232,7 +200,6 @@ function hostMatch(root, record) {
       const host = new MatchHost(record, {
         save: (saved) => saveLive({ code: saved.code, game: saved.game, record: saved }),
         onView: (view) => table?.show(view),
-        roll: () => 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 6),
       })
       const session = { ...fromView(host.view), code: record.code, live: { isHost: true, play: (seat, move) => host.play(seat, move), restart: () => host.restart(), release: (seat) => host.release(seat) } }
       root.replaceChildren()
@@ -331,7 +298,7 @@ function setChip(text, isOn = false) {
 
 /** Partie an diesem Gerät. */
 function openTable(root, session, onSetup) {
-  root.onclick = root.oninput = root.onchange = root.onsubmit = null
+  root.onclick = root.oninput = root.onsubmit = null
   root.replaceChildren()
   const table = createTable(root, { ...session, live: null }, onSetup)
   return () => table.close()
@@ -343,7 +310,6 @@ function createTable(root, session, onSetup) {
   const count = session.seats.length
   let selected = null
   let fresh = false
-  let rolled = false
   let thinking = null
   let problem = null
 
@@ -351,7 +317,7 @@ function createTable(root, session, onSetup) {
   const stage = root.querySelector('.stage')
   const rail = root.querySelector('.rail')
 
-  const seatName = (seat) => session.seats[seat].name || colorName(session.game, count, seat)
+  const seatName = (seat) => session.seats[seat].name || colorName(session.game, seat)
   const humans = session.seats.filter(({ type }) => type === 'human').length
   /** Sitzt an diesem Platz die Person vor dem Bildschirm? */
   const isOwn = (seat) => (session.live ? session.ownSeat === seat : session.seats[seat].type === 'human' && humans === 1)
@@ -370,7 +336,6 @@ function createTable(root, session, onSetup) {
 
   function accept(state) {
     fresh = true
-    rolled = state.last?.t === 'roll'
     session.state = state
     selected = null
     render()
@@ -394,8 +359,7 @@ function createTable(root, session, onSetup) {
     clearTimeout(thinking)
     const { state } = session
     if (isOver(state) || isWaiting() || session.seats[state.turn].type !== 'ai' || (session.live && !session.live.isHost)) return
-    const pause = session.game !== 'ludo' ? 380 : state.phase === 'roll' ? 650 : 750
-    thinking = setTimeout(() => play(logic.ai(state, session.level)), pause)
+    thinking = setTimeout(() => play(logic.ai(state, session.level)), 380)
   }
 
   function undo() {
@@ -425,7 +389,7 @@ function createTable(root, session, onSetup) {
     if (!canAct()) return
     const { state } = session
     const moves = logic.moves(state)
-    const { col, pt, sq, piece, dice } = target.dataset
+    const { col, pt, sq } = target.dataset
     /** Stein auswählen oder mit dem ausgewählten auf ein Ziel ziehen. */
     const selectOrMove = (field, isOwnStone, startOf, endOf) => {
       if (isOwnStone) selected = moves.some((move) => startOf(move) === field) ? field : null
@@ -448,21 +412,13 @@ function createTable(root, session, onSetup) {
       const stone = state.board[square]
       selectOrMove(square, state.turn === 0 ? stone > 0 : stone < 0, (move) => move.path[0], (move) => move.path.at(-1))
     }
-    if (dice !== undefined) roll()
-    if (piece !== undefined) {
-      const move = moves.find((entry) => entry.piece === Number(piece))
-      if (move) play(move)
-    }
-  }
-  function roll() {
-    if (canAct() && session.state.phase === 'roll') play({ t: 'roll' })
   }
 
   /* Anzeige */
   function boardHtml() {
     const { state, game } = session
     const act = canAct()
-    const options = { act, colors: info.colors, fresh, rolled, sel: selected }
+    const options = { act, colors: info.colors, fresh, sel: selected }
     if (act) {
       const moves = logic.moves(state)
       if (game === 'muehle' && state.removing) options.removable = moves.map((move) => move.at)
@@ -472,7 +428,7 @@ function createTable(root, session, onSetup) {
       } else if (game === 'dame') {
         options.movable = moves.map((move) => move.path[0])
         options.targets = moves.filter((move) => move.path[0] === selected).map((move) => move.path.at(-1))
-      } else if (game === 'ludo' && state.phase === 'move') options.movable = moves.map((move) => move.piece)
+      }
     }
     return info.board(state, options)
   }
@@ -501,13 +457,6 @@ function createTable(root, session, onSetup) {
       sub = phase === 'setzen' ? 'Setze einen Stein auf einen freien Punkt.' : phase === 'springen' ? 'Nur noch 3 Steine: Du darfst springen.' : 'Wähle einen Stein und dann das Ziel.'
     }
     if (game === 'dame') sub = logic.moves(state)[0]?.caps.length ? 'Schlagzwang! Ein markierter Stein muss schlagen.' : 'Wähle einen markierten Stein und dann das Ziel.'
-    if (game === 'ludo' && state.phase === 'roll') {
-      main = you ? 'Du würfelst' : `${name} würfelt`
-      sub = state.info || (state.tries > 1 ? `Alle Figuren im Haus: ${state.tries} Versuche für eine 6.` : 'Tippe auf den Würfel.')
-    } else if (game === 'ludo') {
-      main = `${you ? 'Du hast' : `${name} hat`} eine ${state.dice}`
-      sub = 'Tippe eine pulsierende Figur an.'
-    }
     if (seats[state.turn].type === 'ai') sub = 'Computer überlegt …'
     else if (!canAct()) sub = seats[state.turn].isPresent ? `Warte auf ${name} …` : `${name} ist gerade nicht verbunden.`
     return [main, sub]
@@ -522,11 +471,10 @@ function createTable(root, session, onSetup) {
         else if (live) facts.push(!seat.isTaken ? 'frei' : index === ownSeat ? 'du' : seat.isPresent ? 'online' : 'nicht verbunden')
         if (game === 'muehle') facts.push(state.toPlace[index] > 0 ? `noch ${state.toPlace[index]} setzen` : `${state.board.filter((stone) => stone === index).length} Steine`)
         if (game === 'dame') facts.push(`${state.board.filter((stone) => (index === 0 ? stone > 0 : stone < 0)).length} Steine`)
-        if (game === 'ludo') facts.push(`${state.pieces[index].filter((field) => field >= 40).length}/4 im Ziel`)
         const isTurn = !isOver(state) && !isWaiting() && state.turn === index
         const canRelease = live?.isHost && seat.type === 'human' && seat.isTaken && !seat.isPresent
         const badge = state.winner === index ? '<span class="pill">Sieg</span>' : canRelease ? `<button class="btn quiet small" data-release="${index}">Platz freigeben</button>` : isTurn ? '<span class="pill">dran</span>' : '<span></span>'
-        return `<li class="${isTurn ? 'turn' : ''}">${swatch(colorVariable(game, count, index))}<span class="who"><strong>${esc(seatName(index))}</strong><br><span class="meta">${esc(facts.join(' · '))}</span></span>${badge}</li>`
+        return `<li class="${isTurn ? 'turn' : ''}">${swatch(colorVariable(game, index))}<span class="who"><strong>${esc(seatName(index))}</strong><br><span class="meta">${esc(facts.join(' · '))}</span></span>${badge}</li>`
       })
       .join('')
   }
@@ -536,9 +484,7 @@ function createTable(root, session, onSetup) {
     const areRulesOpen = rail.querySelector('details.rules')?.open ?? false
     const [main, sub] = statusText()
     stage.innerHTML = boardHtml()
-    const die = state.dice || state.last?.value || 0
     rail.innerHTML = `<div class="status" aria-live="polite">${esc(main)}<small>${esc(sub)}</small></div>
-      ${session.game === 'ludo' ? `<div class="dicebox"><svg class="die-big" viewBox="0 0 80 80" aria-hidden="true">${Boards.dieSvg(40, 40, 70, die, rolled ? ' class="roll"' : '')}</svg><button class="btn primary" data-act="roll"${canAct() && state.phase === 'roll' ? '' : ' disabled'}>Würfeln</button></div>` : ''}
       <ul class="players">${playersHtml()}</ul>
       ${live ? `<div class="codebox"><span class="label">Code</span><span class="code">${formatMatchCode(code)}</span><button class="btn small ${isWaiting() ? 'primary' : 'quiet'}" data-act="copy">Link kopieren</button></div>` : ''}
       <div class="actions">
@@ -548,7 +494,7 @@ function createTable(root, session, onSetup) {
         <a class="btn quiet small" href="./">Zum Regal</a>
       </div>
       <details class="rules"${areRulesOpen ? ' open' : ''}><summary>Regeln</summary><ul>${info.rules.map((rule) => `<li>${rule}</li>`).join('')}</ul></details>`
-    fresh = rolled = false
+    fresh = false
   }
 
   root.onclick = (event) => {
@@ -557,7 +503,6 @@ function createTable(root, session, onSetup) {
     const button = event.target.closest('button')
     const { act, release } = button?.dataset ?? {}
     if (release !== undefined) session.live.release(Number(release))
-    if (act === 'roll') roll()
     if (act === 'undo') undo()
     if (act === 'restart' && (isOver(session.state) || !session.live || confirm('Die laufende Partie für alle neu beginnen?'))) restart()
     if (act === 'setup') onSetup()
@@ -572,10 +517,6 @@ function createTable(root, session, onSetup) {
   const onKey = (event) => {
     if (event.target.closest?.('input, select, button, a, summary') || event.ctrlKey || event.metaKey || event.altKey) return
     if (session.game === 'vier' && /^[1-7]$/.test(event.key) && canAct() && logic.moves(session.state).includes(Number(event.key) - 1)) play(Number(event.key) - 1)
-    if (session.game === 'ludo' && (event.key === ' ' || event.key === 'w')) {
-      event.preventDefault()
-      roll()
-    }
   }
   document.addEventListener('keydown', onKey)
 
@@ -605,5 +546,5 @@ function createTable(root, session, onSetup) {
   }
 }
 
-/** Gleiche Züge, gleicher Schlüssel. Die Augenzahl zählt nicht, die bestimmt der Gastgeber. */
-const moveKey = (move) => (typeof move === 'number' ? String(move) : JSON.stringify(Object.entries(move).filter(([name]) => name !== 'value').sort()))
+/** Gleiche Züge, gleicher Schlüssel. */
+const moveKey = (move) => (typeof move === 'number' ? String(move) : JSON.stringify(Object.entries(move).sort()))

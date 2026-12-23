@@ -6,7 +6,7 @@ const protocolVersion = 1
 const pingMs = 5000
 const silenceMs = 16_000
 
-export type ClassicId = 'vier' | 'muehle' | 'dame' | 'ludo'
+export type ClassicId = 'vier' | 'muehle' | 'dame'
 
 /** Spielstand der Regeln: reines JSON. */
 export interface ClassicState {
@@ -22,7 +22,7 @@ export interface ClassicRules {
   apply(state: ClassicState, move: unknown): ClassicState
 }
 
-export const classicRules: Record<ClassicId, ClassicRules> = { vier: Logic.fourInARow, muehle: Logic.muehle, dame: Logic.dame, ludo: Logic.ludo }
+export const classicRules: Record<ClassicId, ClassicRules> = { vier: Logic.fourInARow, muehle: Logic.muehle, dame: Logic.dame }
 
 const isClassic = (value: unknown): value is ClassicId => typeof value === 'string' && Object.hasOwn(classicRules, value)
 const isOver = ({ winner }: ClassicState) => winner !== null && winner !== undefined
@@ -76,11 +76,9 @@ export function createMatch(code: string, game: ClassicId, level: string, seats:
 interface HostEvents {
   save(record: MatchRecord): void
   onView(view: MatchView): void
-  /** Zahl von 1 bis 6. */
-  roll(): number
 }
 
-/** Die Partie im Browser des Gastgebers. Nur hier gelten Züge, und nur hier wird gewürfelt. */
+/** Die Partie im Browser des Gastgebers. Nur hier gelten Züge. */
 export class MatchHost {
   private readonly record: MatchRecord
   private readonly events: HostEvents
@@ -111,8 +109,7 @@ export class MatchHost {
     if (isOver(state) || state.turn !== seat || seats.some(({ type, token }) => type === 'human' && token === null)) return false
     const chosen = rules.moves(state)[move]
     if (chosen === undefined) return false
-    const isRoll = typeof chosen === 'object' && chosen !== null && 't' in chosen && chosen.t === 'roll'
-    this.record.state = rules.apply(state, isRoll ? { ...chosen, value: this.events.roll() } : chosen)
+    this.record.state = rules.apply(state, chosen)
     this.changed()
     return true
   }
@@ -318,8 +315,7 @@ function isState(value: unknown, game: ClassicId, players: number): value is Cla
   const { turn, winner } = value
   return (
     Object.keys(value).every((name) => name in start || name === 'blocked') &&
-    // Nur die Liste der Platzierten wächst während der Partie.
-    lists.every(([name, entries]) => name === 'done' ? Array.isArray(value[name]) : Array.isArray(value[name]) && value[name].length === entries.length) &&
+    lists.every(([name, entries]) => Array.isArray(value[name]) && value[name].length === entries.length) &&
     Number.isInteger(turn) && (turn as number) >= 0 && (turn as number) < players &&
     (winner === null || winner === 'draw' || (Number.isInteger(winner) && (winner as number) >= 0 && (winner as number) < players))
   )
@@ -331,7 +327,7 @@ export function isMatchView(value: unknown): value is MatchView {
   return (
     isClassic(game) &&
     typeof level === 'string' && level.length <= maxName &&
-    Array.isArray(seats) && seats.length >= 2 && seats.length <= (game === 'ludo' ? 4 : 2) &&
+    Array.isArray(seats) && seats.length === 2 &&
     seats.every((seat) => isObject(seat) && (seat.type === 'human' || seat.type === 'ai') && typeof seat.name === 'string' && seat.name.length <= maxName && typeof seat.isTaken === 'boolean' && typeof seat.isPresent === 'boolean') &&
     (ownSeat === null || (Number.isInteger(ownSeat) && (ownSeat as number) >= 0 && (ownSeat as number) < seats.length)) &&
     Number.isInteger(revision) &&
