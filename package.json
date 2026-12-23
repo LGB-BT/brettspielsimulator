@@ -30,6 +30,11 @@
   },
   "devDependencies": {
     "@dimforge/rapier3d-compat": "0.19.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "@fontsource/rammetto-one": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

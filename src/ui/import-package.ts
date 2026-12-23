@@ -18,5 +18,5 @@ export async function importPackage(source: Promise<SourceFile[]>): Promise<Impo
   if ((await packages.has(key)) && !confirm(`${label} ist schon vorhanden. Ersetzen?`)) return { kind: 'idle' }
   await packages.save(checked.package)
   const unused = checked.unused.length > 0 ? ` Nicht gespeichert, weil ungenutzt: ${checked.unused.join(', ')}.` : ''
-  return { kind: 'done', message: `${label} liegt jetzt in deiner Bibliothek.${unused}` }
+  return { kind: 'done', message: `${label} steht jetzt im Regal.${unused}` }
 }

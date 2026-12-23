@@ -12,6 +12,8 @@ Unterstützt wird der aktuelle Stand von `main`.
 
 Spielpakete stammen von Fremden und gelten als nicht vertrauenswürdig. Sie enthalten deshalb **kein JavaScript, kein HTML, kein CSS, kein WebAssembly und keine Shader**. Dafür gibt es auch keine Ausnahme und kein Plugin-System.
 
+Die eingebauten Spiele in `src/house-games` sind eigener Programmcode und werden wie der Rest geprüft und gebaut. Sie laufen auf der Seite `spielen.html`, die keine Spielpakete lädt.
+
 ### Bereits umgesetzt
 
 | Schutz | Ort |
@@ -29,8 +31,9 @@ Spielpakete stammen von Fremden und gelten als nicht vertrauenswürdig. Sie enth
 | Patch-Pfade ohne `__proto__`, `constructor`, `prototype` | `table-state.schema.json`, `private-state.schema.json` |
 | Verdeckte Objekte können im öffentlichen Stand keine Identität tragen | `table-state.schema.json` |
 | Nachrichten anderer Browser werden auf Form, Größe und Schema geprüft, bevor etwas davon benutzt wird | `protocol.ts`, `table-host.ts`, `table-client.ts` |
+| Live-Partien der Klassiker: Gäste senden nur Zugnummern, empfangene Stände dürfen kein Markup enthalten | `match.ts` |
 | Live-Runden sind Ende-zu-Ende verschlüsselt; verlorene, wiederholte oder aufgezeichnete Nachrichten beenden die Verbindung oder bleiben wirkungslos | `room-key.ts`, `link.ts` |
-| Content Security Policy ohne Inline-Skripte und `eval`; fremde Adressen nur für die Verbindung in Live-Runden | `vite.config.ts` |
+| Content Security Policy ohne Inline-Skripte und `eval`; fremde Adressen nur für die Verbindung in Live-Runden. Einzige Lockerung: `style`-Attribute auf `spielen.html` | `vite.config.ts` |
 
 ### Verbindlich für die Implementierung
 

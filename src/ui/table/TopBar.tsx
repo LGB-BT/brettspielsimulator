@@ -24,7 +24,7 @@ export function TopBar() {
   )
   return (
     <header className={`${panelStyle} flex shrink-0 flex-wrap items-center gap-1.5 p-1.5`}>
-      <button type="button" className={`${quietButtonStyle} px-2`} aria-label="Zur Bibliothek" title="Zur Bibliothek" onClick={leaveTable}>
+      <button type="button" className={`${quietButtonStyle} px-2`} aria-label="Zum Regal" title="Zum Regal" onClick={leaveTable}>
         <Icon name="back" />
       </button>
       <div className="mr-auto min-w-0 px-1">

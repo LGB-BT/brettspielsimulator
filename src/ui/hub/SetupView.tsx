@@ -30,14 +30,13 @@ const modeGroups: { title: string; modes: { id: Mode; name: string; description:
 
 interface SetupViewProps {
   gamePackage: GamePackage
-  scenarioId: string
   onClose(): void
 }
 
 /** Tisch erstellen: Szenario, Art der Runde und Plätze. */
-export function SetupView({ gamePackage, scenarioId: firstScenarioId, onClose }: SetupViewProps) {
+export function SetupView({ gamePackage, onClose }: SetupViewProps) {
   const { manifest } = gamePackage
-  const [scenarioId, setScenarioId] = useState(firstScenarioId)
+  const [scenarioId, setScenarioId] = useState(manifest.scenarios[0]!.id)
   const [mode, setMode] = useState<Mode>('local')
   const [names, setNames] = useState<Record<string, string>>({})
   const range = manifest.scenarios.find(({ id }) => id === scenarioId)!.players ?? manifest.players
@@ -72,7 +71,7 @@ export function SetupView({ gamePackage, scenarioId: firstScenarioId, onClose }:
     <main className="mx-auto max-w-2xl px-5 py-10">
       <button type="button" className={buttonStyle} onClick={onClose}>
         <Icon name="back" />
-        Bibliothek
+        Zum Regal
       </button>
       <form onSubmit={(event) => void start(event)} className={`${panelStyle} mt-5 space-y-8 p-6 sm:p-8`}>
         <h1 className={`${headingStyle} text-3xl`}>{manifest.title}</h1>

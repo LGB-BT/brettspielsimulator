@@ -9,4 +9,4 @@ export const panelStyle = 'paper rounded-lg text-ink'
 export const fieldStyle = 'rounded-md border border-line-strong bg-paper-light px-3 py-1.5 text-sm'
 /** Auffällig, aber nur für den eigenen Zug. */
 export const turnBadgeStyle = 'inline-block rounded-md bg-ochre px-2.5 py-1 text-sm font-semibold text-ink'
-export const headingStyle = 'font-serif font-semibold tracking-tight'
+export const headingStyle = 'font-display leading-tight'

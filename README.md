@@ -1,6 +1,6 @@
 # Brettspielsimulator
 
-Quelloffener Spieltisch im Browser für eigene Karten-, Rollen- und Szenariospiele: 3D-Tisch mit Physik, scharfe Karten im 2D-Layer, allein, reihum oder live mit anderen.
+Quelloffenes Spieleregal im Browser: Klassiker und eigene Spiele mit Computergegnern, dazu ein freier Tisch für Karten-, Rollen- und Szenariospiele. 3D-Tisch mit Physik, scharfe Karten im 2D-Layer, allein, reihum oder live mit anderen.
 
 **Stand:** An einem Gerät kann man reihum spielen oder eigene Spiele am Testtisch ausprobieren. Live-Runden verbinden die Browser direkt miteinander. Einen eigenen Server oder ein Konto braucht niemand, GitHub Pages genügt.
 
@@ -25,12 +25,16 @@ npm run dev
 | `src/renderer-2d` | Kartenbilder, Handkarten, Zähler, Marker, Notizen |
 | `src/net` | Live-Runden: Tisch beim Gastgeber, Plätze der Gäste, verschlüsselte Verbindung |
 | `src/library` | Spielpakete laden und prüfen, Pakete und Partien lokal speichern |
+| `src/house-games` | Eingebaute Spiele mit Regelprüfung: Klassiker, Schattenwacht, Haldenhelden |
 | `spiele` | Deine Spiele. Was hier liegt, haben alle auf der Seite. |
 | `examples` | Beispielpakete, bei jedem Testlauf geprüft |
 
 ## Start
 
-- **Spiele:** Mitgelieferte und eigene Spiele mit Spielerzahl, Szenarien und Lizenz. Eigene Pakete als ZIP-Datei oder Ordner auf die Seite ziehen.
+- **Regal:** Schachtel anklicken, dann zeigt sie Deckel, Spielerzahl und Beschreibung.
+- **Klassiker** (Vier in einer Reihe, Mühle, Dame, Ludo): mit Regelprüfung, gegen den Computer, an einem Gerät oder live. Codes dieser Partien beginnen mit P.
+- **Unsere Spiele** (Schattenwacht, Haldenhelden): kooperative Kampagnen an einem Gerät, freie Plätze übernimmt der Computer. [Mehr dazu](src/house-games/README.md)
+- **Am 3D-Tisch:** Spielpakete ohne Regelprüfung. Eigene Pakete als ZIP-Datei oder Ordner auf die Seite ziehen.
 - **Lizenz-Schild:** Kommt aus `license.spdx` im Manifest. `LicenseRef-Eigenkreation` erscheint als „Eigenkreation“.
 - **Reihum spielen:** Das Gerät wandert, vor jedem Wechsel verdeckt ein Sichtschutz Hände und Rollen.
 - **Testtisch:** Alle Plätze gehören dir. Wechseln über die Reiter an der Hand oder Umschalt + 1 bis 9, unter „Plätze“ liegen alle Hände und Rollen offen. Ob ein Tisch ein Testtisch ist, steht ab dem Erstellen fest.
@@ -116,6 +120,6 @@ Bei eigener Domain oder einem Repository `<name>.github.io` zusätzlich die Vari
 
 ## Lizenz und Regeln
 
-Der Code steht unter [MIT](LICENSE). Spielpakete haben eigene Lizenzen, siehe `license` im jeweiligen Manifest; die Beispielpakete sind CC0. Geschützte Inhalte kommerzieller Spiele sind nicht erlaubt.
+Der Code steht unter [MIT](LICENSE), **ausgenommen Schattenwacht und Haldenhelden**: Das sind eigene Spiele, alle Rechte vorbehalten ([Einzelheiten](src/house-games/README.md#rechte)). Spielpakete haben eigene Lizenzen, siehe `license` im jeweiligen Manifest; die Beispielpakete sind CC0. Geschützte Inhalte kommerzieller Spiele sind nicht erlaubt.
 
 [Mitwirken](CONTRIBUTING.md) · [Sicherheit](SECURITY.md) · [Datenschutz](PRIVACY.md)

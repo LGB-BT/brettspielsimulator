@@ -11,7 +11,7 @@ import { TableView } from './table/TableView.tsx'
 export function App() {
   const tableId = useGameSession((store) => store.session?.state.table.tableId)
   const { code, closeTable } = useRoute()
-  const [selected, setSelected] = useState<{ gamePackage: GamePackage; scenarioId: string } | null>(null)
+  const [selected, setSelected] = useState<GamePackage | null>(null)
 
   // Zurück im Browser oder ein anderer Link verlassen den Tisch.
   useEffect(() => {
@@ -36,6 +36,6 @@ export function App() {
     )
   }
   if (code) return <LiveTableView key={code} code={code} onClose={closeTable} />
-  if (selected) return <SetupView {...selected} onClose={() => setSelected(null)} />
-  return <Hub onCreate={(gamePackage, scenarioId) => setSelected({ gamePackage, scenarioId })} />
+  if (selected) return <SetupView gamePackage={selected} onClose={() => setSelected(null)} />
+  return <Hub onCreate={setSelected} />
 }

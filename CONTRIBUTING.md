@@ -30,7 +30,7 @@ Erlaubt sind:
 Nicht angenommen werden:
 
 - Marken, Logos, Illustrationen, Kartentexte, Regeltexte oder Scans kommerzieller Spiele,
-- Nachbauten kommerzieller Spiele, auch unter anderem Namen oder mit ausgetauschter Grafik,
+- Nachbauten kommerzieller Spiele, auch unter anderem Namen oder mit ausgetauschter Grafik. Allgemein bekannte Spielprinzipien wie Mühle, Dame oder Ludo sind in eigener Gestaltung und ohne Markennamen in Ordnung,
 - Scraper, Downloader, Importer für fremde Plattformen oder Links zu unerlaubten Kopien,
 - Inhalte „nur für den privaten Gebrauch“ oder mit ungeklärter Herkunft.
 

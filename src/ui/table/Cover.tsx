@@ -17,7 +17,7 @@ export function Cover() {
         <p>Gib das Gerät an {name}. Niemand sonst sollte jetzt auf den Bildschirm schauen.</p>
         <div className="flex flex-wrap justify-center gap-2">
           <button type="button" className={buttonStyle} onClick={leave}>
-            Zur Bibliothek
+            Zum Regal
           </button>
           <button type="button" autoFocus className={primaryButtonStyle} onClick={uncover}>
             Ich bin {name}

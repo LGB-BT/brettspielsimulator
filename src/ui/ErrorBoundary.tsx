@@ -19,7 +19,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; onLeave(): v
           <p className="break-words">{error.message}</p>
           <p className="text-sm text-ink-soft">Der letzte Stand ist gespeichert und lässt sich von der Startseite aus wieder öffnen.</p>
           <button type="button" className={buttonStyle} onClick={this.props.onLeave}>
-            Zur Bibliothek
+            Zum Regal
           </button>
         </div>
       </main>

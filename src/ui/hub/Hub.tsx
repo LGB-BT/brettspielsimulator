@@ -14,6 +14,8 @@ import {
   type SourceFile,
   type StoredPackage,
 } from '../../library/index.ts'
+import { houseGamePage } from '../../house-games/catalog.ts'
+import { matchHash, parseMatchCode } from '../../house-games/classics/match-code.ts'
 import { parseCode } from '../../net/index.ts'
 import { describeError } from '../describe-error.ts'
 import { FileButton } from '../FileButton.tsx'
@@ -22,14 +24,14 @@ import { Issues } from '../Issues.tsx'
 import { openBackup } from '../open-backup.ts'
 import { useRoute } from '../route.ts'
 import { buttonStyle, fieldStyle, headingStyle, panelStyle } from '../styles.ts'
-import { GameCard } from './GameCard.tsx'
 import { LiveTables } from './LiveTables.tsx'
 import { SavedGames } from './SavedGames.tsx'
+import { Shelf } from './Shelf.tsx'
 
 type Status = { kind: 'busy'; message?: string } | ImportResult
 
-/** Startseite: weiterspielen, Tisch erstellen, Spiele und Spielstände hinzufügen. */
-export function Hub({ onCreate }: { onCreate(gamePackage: GamePackage, scenarioId: string): void }) {
+/** Startseite: Spiel aus dem Regal nehmen, mitspielen, weiterspielen. */
+export function Hub({ onCreate }: { onCreate(gamePackage: GamePackage): void }) {
   const [packages, setPackages] = useState<StoredPackage[]>([])
   const [games, setGames] = useState<SavedGame[]>([])
   const [tables, setTables] = useState<LiveTableRecord[]>([])
@@ -98,85 +100,79 @@ export function Hub({ onCreate }: { onCreate(gamePackage: GamePackage, scenarioI
       }}
       onDrop={onDrop}
     >
-      <main className="mx-auto max-w-5xl space-y-10 px-5 py-10">
-        <h1 className={`${headingStyle} text-4xl`}>Brettspielsimulator</h1>
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-6xl items-center gap-2.5 px-5 py-3">
+          <span className="grid grid-cols-2 gap-[3px] rounded-md bg-ink p-[5px]" aria-hidden>
+            {[0, 1, 2, 3].map((pip) => (
+              <i key={pip} className="size-[7px] rounded-full bg-desk" />
+            ))}
+          </span>
+          <span className={`${headingStyle} text-xl`}>Brettspielsimulator</span>
+        </div>
+      </header>
+      <main className="mx-auto max-w-6xl space-y-10 px-5 pt-8 pb-14">
+        <div className="space-y-6">
+          <div>
+            <h1 className={`${headingStyle} text-[clamp(1.75rem,5vw,2.75rem)]`}>Was spielen wir heute?</h1>
+            <p className="mt-2 text-ink-soft">Zieh ein Spiel aus dem Regal.</p>
+          </div>
 
-        <div role="status" className="empty:hidden">
-          {status.kind === 'busy' && status.message && <p className="p-3">{status.message}</p>}
-          {status.kind === 'done' && <p className="rounded-md border border-felt/40 bg-felt-light p-3">{status.message}</p>}
-          {status.kind === 'failed' && <Issues issues={status.issues} />}
-          {notice && <p className="rounded-md border border-brick/50 bg-brick-light p-3">{notice}</p>}
+          <div role="status" className="empty:hidden">
+            {status.kind === 'busy' && status.message && <p className="p-3">{status.message}</p>}
+            {status.kind === 'done' && <p className="rounded-md border border-felt/40 bg-felt-light p-3">{status.message}</p>}
+            {status.kind === 'failed' && <Issues issues={status.issues} />}
+            {notice && <p className="rounded-md border border-brick/50 bg-brick-light p-3">{notice}</p>}
+          </div>
+
+          <Shelf
+            packages={packages}
+            isBusy={isBusy}
+            onCreate={(key) => void openPackage(key, onCreate)}
+            onDelete={({ key, manifest }) =>
+              void run(async ({ packages: library }) => {
+                await library.delete(key)
+                return { kind: 'done', message: `„${manifest.title}“ wurde gelöscht.` }
+              })
+            }
+            onImportZip={(zip) => void importFrom(readZip(zip))}
+            onImportFolder={(files) => void importFrom(Promise.resolve(readFileList(files)))}
+          />
         </div>
 
-        {tables.length > 0 && (
-          <LiveTables
-            tables={tables}
-            onDelete={({ code }) =>
-              void run(async (stores) => {
-                await stores.tables.delete(code)
-                return { kind: 'done', message: 'Der Tisch wurde gelöscht.' }
-              })
-            }
-          />
-        )}
-
-        {games.length > 0 && (
-          <SavedGames
-            games={games}
-            isBusy={isBusy}
-            onResume={(game) => void openPackage(game.packageKey, (gamePackage) => useGameSession.getState().resume(gamePackage, game))}
-            onDelete={(game) =>
-              void run(async (stores) => {
-                await stores.games.delete(game.tableId)
-                return { kind: 'done', message: 'Die Partie wurde gelöscht.' }
-              })
-            }
-          />
-        )}
-
-        <section aria-labelledby="library">
-          <h2 id="library" className={`${headingStyle} mb-4 text-2xl`}>
-            Spiele
-          </h2>
-          {packages.length === 0 && isBusy && <p>Die Bibliothek wird geöffnet …</p>}
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {packages.map((stored) => (
-              <GameCard
-                key={stored.key}
-                stored={stored}
-                isBusy={isBusy}
-                onCreate={(scenarioId) => void openPackage(stored.key, (gamePackage) => onCreate(gamePackage, scenarioId))}
-                onDelete={() =>
-                  void run(async ({ packages: library }) => {
-                    await library.delete(stored.key)
-                    return { kind: 'done', message: `„${stored.manifest.title}“ wurde gelöscht.` }
-                  })
-                }
-              />
-            ))}
-          </ul>
-        </section>
-
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className={`grid items-start gap-8 ${tables.length + games.length > 0 ? 'lg:grid-cols-[1fr_1.6fr]' : 'max-w-lg'}`}>
           <section className={`${panelStyle} space-y-3 p-5`}>
-            <h2 className={`${headingStyle} text-xl`}>Eigenes Spiel hinzufügen</h2>
-            <p className="text-sm">Zieh ein Spielpaket als ZIP-Datei oder Ordner auf diese Seite. Es bleibt in diesem Browser und wird nicht hochgeladen.</p>
-            <div className="flex flex-wrap gap-2">
-              <FileButton disabled={isBusy} accept=".zip" onSelect={([zip]) => void importFrom(readZip(zip!))}>
-                ZIP auswählen
-              </FileButton>
-              <FileButton disabled={isBusy} directory onSelect={(files) => void importFrom(Promise.resolve(readFileList(files)))}>
-                Ordner auswählen
-              </FileButton>
-            </div>
-          </section>
-          <section className={`${panelStyle} space-y-3 p-5`}>
-            <h2 className={`${headingStyle} text-xl`}>Tisch beitreten</h2>
+            <h2 className={`${headingStyle} text-xl`}>Mitspielen</h2>
             <InviteForm />
             <FileButton disabled={isBusy} accept=".json,application/json" onSelect={([file]) => void importBackup(file!)}>
               Spielstand öffnen
             </FileButton>
           </section>
+          <div className="space-y-8 empty:hidden">
+            {tables.length > 0 && (
+              <LiveTables
+                tables={tables}
+                onDelete={({ code }) =>
+                  void run(async (stores) => {
+                    await stores.tables.delete(code)
+                    return { kind: 'done', message: 'Der Tisch wurde gelöscht.' }
+                  })
+                }
+              />
+            )}
+            {games.length > 0 && (
+              <SavedGames
+                games={games}
+                isBusy={isBusy}
+                onResume={(game) => void openPackage(game.packageKey, (gamePackage) => useGameSession.getState().resume(gamePackage, game))}
+                onDelete={(game) =>
+                  void run(async (stores) => {
+                    await stores.games.delete(game.tableId)
+                    return { kind: 'done', message: 'Die Partie wurde gelöscht.' }
+                  })
+                }
+              />
+            )}
+          </div>
         </div>
       </main>
       {isDragging && (
@@ -195,7 +191,9 @@ function InviteForm() {
   const submit = (event: FormEvent) => {
     event.preventDefault()
     const code = parseCode(text)
-    if (code) useRoute.getState().openTable(code)
+    const matchCode = parseMatchCode(text)
+    if (matchCode) location.assign(houseGamePage + matchHash(matchCode))
+    else if (code) useRoute.getState().openTable(code)
     else setInvalid(true)
   }
   return (
@@ -218,7 +216,7 @@ function InviteForm() {
           Beitreten
         </button>
       </div>
-      {isInvalid && <p role="alert">Das ist kein vollständiger Raumcode. Er hat acht Zeichen, ohne 0, O, 1, I und L.</p>}
+      {isInvalid && <p role="alert">Das ist kein vollständiger Raumcode. Er sieht aus wie ABCD-2345 oder P-ABCD-2345 und enthält nie 0, O, 1, I und L.</p>}
     </form>
   )
 }

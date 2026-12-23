@@ -46,7 +46,7 @@ Der Betreiber dieser Seite speichert keine Spielstände. Sie bleiben im Browser 
 
 ## 6. Speicherung im Browser
 
-Es werden nur Daten gespeichert, die für ausdrücklich gewünschte Funktionen unbedingt erforderlich sind, etwa importierte Spielpakete, laufende Partien mit den eingegebenen Namen und Notizen sowie gemeinsame Tische samt dem Schlüssel zum eigenen Platz (alles IndexedDB) (§ 25 Abs. 2 Nr. 2 TDDDG). Spielpakete, Partien und Tische lassen sich auf der Startseite löschen, alles zusammen über die Browsereinstellungen. Das bleibt auf dem Gerät, solange du es nicht teilst, etwa durch eine Live-Runde. Eine gesicherte Partie ist eine Datei auf dem eigenen Gerät und enthält ebenfalls Namen, Notizen und alle verdeckten Karten.
+Es werden nur Daten gespeichert, die für ausdrücklich gewünschte Funktionen unbedingt erforderlich sind, etwa importierte Spielpakete, laufende Partien mit den eingegebenen Namen und Notizen sowie gemeinsame Tische samt dem Schlüssel zum eigenen Platz (IndexedDB), dazu Partien, Kampagnen, Spitzname und Einstellungen der eingebauten Spiele (`localStorage`) (§ 25 Abs. 2 Nr. 2 TDDDG). Spielpakete, Partien und Tische lassen sich auf der Startseite löschen, Live-Partien und Kampagnen im jeweiligen Spiel, alles zusammen über die Browsereinstellungen. Das bleibt auf dem Gerät, solange du es nicht teilst, etwa durch eine Live-Runde. Eine gesicherte Partie ist eine Datei auf dem eigenen Gerät und enthält ebenfalls Namen, Notizen und alle verdeckten Karten.
 
 ## 7. Deine Rechte
 

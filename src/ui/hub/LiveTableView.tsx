@@ -107,7 +107,7 @@ export function LiveTableView({ code, onClose }: { code: string; onClose(): void
     <main className="mx-auto max-w-2xl px-5 py-10">
       <button type="button" className={buttonStyle} onClick={onClose}>
         <Icon name="back" />
-        Bibliothek
+        Zum Regal
       </button>
       <div className={`${panelStyle} mt-5 space-y-6 p-6 sm:p-8`}>
         {phase.kind === 'connecting' && (

@@ -5,10 +5,10 @@ import { defineConfig } from 'vitest/config'
 import { relayUrls } from './src/net/relay-urls.ts'
 
 // GitHub Pages erlaubt keine eigenen HTTP-Header, daher steht die CSP als Meta-Tag im Build.
-const contentSecurityPolicy = [
+const contentSecurityPolicy = (styles: string) => [
   "default-src 'none'",
   "script-src 'self' 'wasm-unsafe-eval'", // WebAssembly für die Physik (Rapier)
-  "style-src 'self'",
+  `style-src ${styles}`,
   "img-src 'self' blob: data:",
   "font-src 'self'",
   // Live-Runden: Vermittlung (src/net/direct.ts) und Umweg (src/net/relay.ts)
@@ -21,10 +21,14 @@ const contentSecurityPolicy = [
 const securityPolicyPlugin: Plugin = {
   name: 'content-security-policy',
   apply: 'build',
-  transformIndexHtml: () => [
+  transformIndexHtml: (_html, { path }) => [
     {
       tag: 'meta',
-      attrs: { 'http-equiv': 'Content-Security-Policy', content: contentSecurityPolicy },
+      attrs: {
+        'http-equiv': 'Content-Security-Policy',
+        // Die eingebauten Spiele zeichnen mit style-Attributen. Spielpakete kommen auf diese Seite nicht.
+        content: contentSecurityPolicy(path.endsWith('/spielen.html') ? "'self' 'unsafe-inline'" : "'self'"),
+      },
       injectTo: 'head-prepend',
     },
   ],
@@ -37,6 +41,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss(), securityPolicyPlugin],
     // Sonst lädt der Entwicklungsserver die Seite beim ersten gemeinsamen Tisch neu.
     optimizeDeps: { include: ['peerjs'] },
+    build: { rolldownOptions: { input: ['index.html', 'spielen.html'] } },
     test: { include: ['tests/**/*.test.ts'] },
   }
 })

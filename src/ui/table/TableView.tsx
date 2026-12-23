@@ -80,7 +80,7 @@ function OverviewSide() {
     <aside className={`paper hidden shrink-0 rounded-lg md:flex md:flex-col ${isOverviewOpen ? 'w-64' : 'w-11'}`} aria-label="Übersicht">
       <button
         type="button"
-        className={`${quietButtonStyle} m-1 px-1.5 ${isOverviewOpen ? 'pl-2.5 font-serif text-base font-semibold' : 'h-32 flex-col'}`}
+        className={`${quietButtonStyle} m-1 px-1.5 ${isOverviewOpen ? 'pl-2.5 font-display text-base' : 'h-32 flex-col'}`}
         aria-expanded={isOverviewOpen}
         onClick={toggleOverview}
       >
