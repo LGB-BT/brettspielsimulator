@@ -1,0 +1,349 @@
+{
+  "$schema": "../../src/engine/schemas/game.manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "rund-um-den-see",
+  "title": "Rund um den See",
+  "description": "Würfel- und Laufspiel in der Tradition alter Gänsespiele.\n\nWer am Zug ist, würfelt und zieht die eigene Figur um die Augenzahl weiter. Wer zuerst Feld 36 erreicht oder überschreitet, gewinnt.\n\nFeld 6 (Brücke): weiter auf Feld 12.\nFelder 14 und 31 (Rast): Marker „Aussetzen“ nehmen und im nächsten Zug statt zu würfeln wieder ablegen.\nFeld 20 (Wind): noch einmal würfeln.\nFeld 27 (Nebel): zurück auf Feld 21.",
+  "version": "1.0.0",
+  "language": "de",
+  "authors": [
+    "Brettspielsimulator-Mitwirkende"
+  ],
+  "license": {
+    "spdx": "CC0-1.0",
+    "holder": "Brettspielsimulator-Mitwirkende",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "seats": [
+    {
+      "id": "rot",
+      "name": "Rot",
+      "color": "#b83a3a"
+    },
+    {
+      "id": "blau",
+      "name": "Blau",
+      "color": "#2f5f9f"
+    },
+    {
+      "id": "gelb",
+      "name": "Gelb",
+      "color": "#d9a521"
+    },
+    {
+      "id": "gruen",
+      "name": "Grün",
+      "color": "#2e7d4f"
+    }
+  ],
+  "assets": {
+    "images": [
+      {
+        "id": "spielplan",
+        "path": "assets/spielplan.svg",
+        "alt": "Rundweg mit 36 Feldern um einen See"
+      }
+    ],
+    "models": []
+  },
+  "components": [
+    {
+      "kind": "board",
+      "id": "spielplan",
+      "name": "Spielplan",
+      "face": {
+        "imageId": "spielplan"
+      },
+      "size": {
+        "width": 480,
+        "depth": 320,
+        "height": 3
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "figur-rot",
+      "name": "Figur Rot",
+      "color": "#b83a3a",
+      "shape": {
+        "type": "primitive",
+        "primitive": "pawn",
+        "size": {
+          "width": 12,
+          "depth": 12,
+          "height": 24
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "figur-blau",
+      "name": "Figur Blau",
+      "color": "#2f5f9f",
+      "shape": {
+        "type": "primitive",
+        "primitive": "pawn",
+        "size": {
+          "width": 12,
+          "depth": 12,
+          "height": 24
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "figur-gelb",
+      "name": "Figur Gelb",
+      "color": "#d9a521",
+      "shape": {
+        "type": "primitive",
+        "primitive": "pawn",
+        "size": {
+          "width": 12,
+          "depth": 12,
+          "height": 24
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "figur-gruen",
+      "name": "Figur Grün",
+      "color": "#2e7d4f",
+      "shape": {
+        "type": "primitive",
+        "primitive": "pawn",
+        "size": {
+          "width": 12,
+          "depth": 12,
+          "height": 24
+        }
+      }
+    },
+    {
+      "kind": "die",
+      "id": "wuerfel",
+      "name": "Würfel",
+      "sides": 6,
+      "color": "#f4efe1"
+    }
+  ],
+  "decks": [],
+  "zones": [
+    {
+      "id": "weg",
+      "name": "Spielplan",
+      "layout": "free",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "width": 480,
+        "depth": 320,
+        "height": 1
+      }
+    },
+    {
+      "id": "wuerfelfeld",
+      "name": "Würfelfeld",
+      "layout": "free",
+      "position": {
+        "x": 290,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "width": 80,
+        "depth": 120,
+        "height": 1
+      }
+    }
+  ],
+  "hiddenZones": [],
+  "statusTokens": [
+    {
+      "id": "aussetzen",
+      "name": "Aussetzen",
+      "description": "Diese Figur macht eine Runde Pause.",
+      "color": "#5b6b7a",
+      "attachTo": [
+        "seat"
+      ],
+      "maxStack": 1
+    }
+  ],
+  "counters": [
+    {
+      "id": "feld",
+      "name": "Feld",
+      "scope": "seat",
+      "display": "track",
+      "visibility": "public",
+      "min": 1,
+      "max": 36,
+      "initial": 1,
+      "thresholds": [
+        {
+          "value": 36,
+          "label": "Im Ziel",
+          "color": "#a33b2f"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ganze-runde",
+      "name": "Ganze Runde",
+      "description": "Alle starten auf Feld 1.",
+      "placements": [
+        {
+          "id": "plan",
+          "componentId": "spielplan",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "locked": true
+        },
+        {
+          "id": "wuerfel",
+          "componentId": "wuerfel",
+          "position": {
+            "x": 290,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "figur-rot",
+          "componentId": "figur-rot",
+          "seatId": "rot",
+          "position": {
+            "x": -22,
+            "y": 3,
+            "z": 144
+          }
+        },
+        {
+          "id": "figur-blau",
+          "componentId": "figur-blau",
+          "seatId": "blau",
+          "position": {
+            "x": -7,
+            "y": 3,
+            "z": 144
+          }
+        },
+        {
+          "id": "figur-gelb",
+          "componentId": "figur-gelb",
+          "seatId": "gelb",
+          "position": {
+            "x": 7,
+            "y": 3,
+            "z": 144
+          }
+        },
+        {
+          "id": "figur-gruen",
+          "componentId": "figur-gruen",
+          "seatId": "gruen",
+          "position": {
+            "x": 22,
+            "y": 3,
+            "z": 144
+          }
+        }
+      ],
+      "deckSetups": [],
+      "eventPools": [],
+      "deals": [],
+      "counterOverrides": [],
+      "initialStatusTokens": []
+    },
+    {
+      "id": "kurze-runde",
+      "name": "Kurze Runde",
+      "description": "Für zwischendurch: Alle starten auf Feld 19.",
+      "placements": [
+        {
+          "id": "plan",
+          "componentId": "spielplan",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "locked": true
+        },
+        {
+          "id": "wuerfel",
+          "componentId": "wuerfel",
+          "position": {
+            "x": 290,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "id": "figur-rot",
+          "componentId": "figur-rot",
+          "seatId": "rot",
+          "position": {
+            "x": -7,
+            "y": 3,
+            "z": -138
+          }
+        },
+        {
+          "id": "figur-blau",
+          "componentId": "figur-blau",
+          "seatId": "blau",
+          "position": {
+            "x": 7,
+            "y": 3,
+            "z": -138
+          }
+        },
+        {
+          "id": "figur-gelb",
+          "componentId": "figur-gelb",
+          "seatId": "gelb",
+          "position": {
+            "x": -7,
+            "y": 3,
+            "z": -150
+          }
+        },
+        {
+          "id": "figur-gruen",
+          "componentId": "figur-gruen",
+          "seatId": "gruen",
+          "position": {
+            "x": 7,
+            "y": 3,
+            "z": -150
+          }
+        }
+      ],
+      "deckSetups": [],
+      "eventPools": [],
+      "deals": [],
+      "counterOverrides": [
+        {
+          "counterId": "feld",
+          "value": 19
+        }
+      ],
+      "initialStatusTokens": []
+    }
+  ]
+}

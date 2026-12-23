@@ -1,0 +1,860 @@
+{
+  "$schema": "../../src/engine/schemas/game.manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "nacht-am-leuchtturm",
+  "title": "Nacht am Leuchtturm",
+  "description": "Asymmetrisches Rollen- und Szenariospiel. Alle halten gemeinsam das Leuchtfeuer am Brennen, doch jede Rolle kann etwas anderes, und eine arbeitet dagegen. Die Rollen bleiben bis zum Spielende geheim.\n\nJede Runde beginnt mit einem Ereignis. Wer am Zug ist, zieht eine Vorratskarte und spielt beliebig viele aus. Am Rundenende sinkt der Brennstoff um 1.\n\nErreicht die Uhr 0 und das Feuer brennt, gewinnt die Wache. Erlischt es vorher oder hat die Schmugglerin 4 Schmuggelgut gesammelt, gewinnt sie. Dann decken alle ihre Rollen auf.\n\nDie vier Fässer lassen sich stapeln. Markiert damit auf der Insel, was ihr euch merken wollt.",
+  "version": "1.1.0",
+  "language": "de",
+  "authors": [
+    "Brettspielsimulator-Mitwirkende"
+  ],
+  "license": {
+    "spdx": "CC0-1.0",
+    "holder": "Brettspielsimulator-Mitwirkende",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "seats": [
+    {
+      "id": "nord",
+      "name": "Nord",
+      "color": "#2f6f9f"
+    },
+    {
+      "id": "ost",
+      "name": "Ost",
+      "color": "#b5533c"
+    },
+    {
+      "id": "sued",
+      "name": "Süd",
+      "color": "#5d8a3a"
+    },
+    {
+      "id": "west",
+      "name": "West",
+      "color": "#8a5a9e"
+    }
+  ],
+  "assets": {
+    "images": [
+      {
+        "id": "insel",
+        "path": "assets/insel.svg",
+        "alt": "Insel mit Leuchtturm von oben"
+      },
+      {
+        "id": "leuchtfeuer",
+        "path": "assets/leuchtfeuer.svg",
+        "alt": "Leuchtturm"
+      },
+      {
+        "id": "rolle-waerterin",
+        "path": "assets/rolle-waerterin.svg",
+        "alt": "Laterne"
+      },
+      {
+        "id": "rolle-mechaniker",
+        "path": "assets/rolle-mechaniker.svg",
+        "alt": "Zahnrad"
+      },
+      {
+        "id": "rolle-lotsin",
+        "path": "assets/rolle-lotsin.svg",
+        "alt": "Kompass"
+      },
+      {
+        "id": "rolle-schmugglerin",
+        "path": "assets/rolle-schmugglerin.svg",
+        "alt": "Kiste und Mond"
+      },
+      {
+        "id": "karte-oel",
+        "path": "assets/karte-oel.svg",
+        "alt": "Ölkanne"
+      },
+      {
+        "id": "karte-tee",
+        "path": "assets/karte-tee.svg",
+        "alt": "Dampfende Tasse"
+      },
+      {
+        "id": "karte-kiste",
+        "path": "assets/karte-kiste.svg",
+        "alt": "Verschnürte Kiste"
+      },
+      {
+        "id": "ereignis-nebel",
+        "path": "assets/ereignis-nebel.svg",
+        "alt": "Nebelschwaden"
+      },
+      {
+        "id": "ereignis-sturm",
+        "path": "assets/ereignis-sturm.svg",
+        "alt": "Blitz über Wellen"
+      },
+      {
+        "id": "ereignis-ruhe",
+        "path": "assets/ereignis-ruhe.svg",
+        "alt": "Mond über glatter See"
+      }
+    ],
+    "models": []
+  },
+  "components": [
+    {
+      "kind": "board",
+      "id": "spielplan",
+      "name": "Insel",
+      "face": {
+        "imageId": "insel"
+      },
+      "size": {
+        "width": 420,
+        "depth": 280,
+        "height": 3
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "boot",
+      "name": "Boot",
+      "color": "#7a4a2b",
+      "shape": {
+        "type": "primitive",
+        "primitive": "box",
+        "size": {
+          "width": 30,
+          "depth": 14,
+          "height": 10
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "id": "fass",
+      "name": "Fass",
+      "color": "#c08a45",
+      "shape": {
+        "type": "primitive",
+        "primitive": "cylinder",
+        "size": {
+          "width": 18,
+          "depth": 18,
+          "height": 8
+        }
+      }
+    },
+    {
+      "kind": "die",
+      "id": "wetterwuerfel",
+      "name": "Wetterwürfel",
+      "sides": 6,
+      "color": "#f4efe1",
+      "labels": [
+        "Klar",
+        "Klar",
+        "Wind",
+        "Wind",
+        "Nebel",
+        "Sturm"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "waerterin",
+      "name": "Wärterin",
+      "front": {
+        "color": "#2f6f9f",
+        "imageId": "rolle-waerterin",
+        "title": "Wärterin",
+        "body": "Wache. Lampenöl, das du ausspielst, bringt 1 Brennstoff mehr."
+      },
+      "tags": [
+        "wache"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "mechaniker",
+      "name": "Mechaniker",
+      "front": {
+        "color": "#5d8a3a",
+        "imageId": "rolle-mechaniker",
+        "title": "Mechaniker",
+        "body": "Wache. Einmal je Runde darfst du 1 Kraft gegen 1 Brennstoff tauschen."
+      },
+      "tags": [
+        "wache"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "lotsin",
+      "name": "Lotsin",
+      "front": {
+        "color": "#3b4a63",
+        "imageId": "rolle-lotsin",
+        "title": "Lotsin",
+        "body": "Wache. Du darfst den Marker „Nebel“ jederzeit entfernen."
+      },
+      "tags": [
+        "wache"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "schmugglerin",
+      "name": "Schmugglerin",
+      "front": {
+        "color": "#a33b2f",
+        "imageId": "rolle-schmugglerin",
+        "title": "Schmugglerin",
+        "body": "Gegen die Wache. Lege Kisten verdeckt ab und zähle dafür heimlich je 1 Schmuggelgut."
+      },
+      "tags": [
+        "bande"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "oel",
+      "name": "Lampenöl",
+      "front": {
+        "color": "#e4a72c",
+        "imageId": "karte-oel",
+        "title": "Lampenöl",
+        "body": "Brennstoff +2. Nicht spielbar, solange Nebel liegt."
+      },
+      "tags": [
+        "vorrat"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "tee",
+      "name": "Heißer Tee",
+      "front": {
+        "color": "#5d8a3a",
+        "imageId": "karte-tee",
+        "title": "Heißer Tee",
+        "body": "Kraft +1 für eine beliebige Person."
+      },
+      "tags": [
+        "vorrat"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "kiste",
+      "name": "Verschnürte Kiste",
+      "front": {
+        "color": "#c9b7d4",
+        "imageId": "karte-kiste",
+        "title": "Verschnürte Kiste",
+        "body": "Verdeckt ablegen. Wer weiß schon, was darin ist?"
+      },
+      "tags": [
+        "vorrat"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "nebelbank",
+      "name": "Nebelbank",
+      "front": {
+        "color": "#6b7a87",
+        "imageId": "ereignis-nebel",
+        "title": "Nebelbank",
+        "body": "Lege den Marker „Nebel“ auf die Insel."
+      },
+      "tags": [
+        "wetter"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "sturmboe",
+      "name": "Sturmböe",
+      "front": {
+        "color": "#3b4a63",
+        "imageId": "ereignis-sturm",
+        "title": "Sturmböe",
+        "body": "Brennstoff −2 oder alle verlieren 1 Kraft."
+      },
+      "tags": [
+        "wetter"
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "ruhige-see",
+      "name": "Ruhige See",
+      "front": {
+        "color": "#4f8fa8",
+        "imageId": "ereignis-ruhe",
+        "title": "Ruhige See",
+        "body": "Entferne den Marker „Nebel“."
+      },
+      "tags": [
+        "wetter"
+      ]
+    }
+  ],
+  "decks": [
+    {
+      "id": "rollen",
+      "name": "Rollen",
+      "category": "role",
+      "back": {
+        "color": "#1f2933",
+        "title": "Rolle"
+      },
+      "cardSize": {
+        "width": 63,
+        "depth": 88,
+        "height": 0.3
+      },
+      "cards": [
+        {
+          "componentId": "waerterin",
+          "count": 1
+        },
+        {
+          "componentId": "mechaniker",
+          "count": 1
+        },
+        {
+          "componentId": "lotsin",
+          "count": 1
+        },
+        {
+          "componentId": "schmugglerin",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "vorraete",
+      "name": "Vorräte",
+      "category": "action",
+      "back": {
+        "color": "#7a4a2b",
+        "title": "Vorrat"
+      },
+      "cardSize": {
+        "width": 63,
+        "depth": 88,
+        "height": 0.3
+      },
+      "cards": [
+        {
+          "componentId": "oel",
+          "count": 8
+        },
+        {
+          "componentId": "tee",
+          "count": 6
+        },
+        {
+          "componentId": "kiste",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "ereignisse",
+      "name": "Ereignisse",
+      "category": "event",
+      "back": {
+        "color": "#16324f",
+        "imageId": "leuchtfeuer"
+      },
+      "cardSize": {
+        "width": 63,
+        "depth": 88,
+        "height": 0.3
+      },
+      "cards": [
+        {
+          "componentId": "nebelbank",
+          "count": 3
+        },
+        {
+          "componentId": "sturmboe",
+          "count": 3
+        },
+        {
+          "componentId": "ruhige-see",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "insel",
+      "name": "Insel",
+      "layout": "free",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "width": 420,
+        "depth": 280,
+        "height": 1
+      }
+    },
+    {
+      "id": "rollenstapel",
+      "name": "Übrige Rollen",
+      "layout": "pile",
+      "position": {
+        "x": -270,
+        "y": 0,
+        "z": -120
+      },
+      "size": {
+        "width": 70,
+        "depth": 95,
+        "height": 1
+      }
+    },
+    {
+      "id": "nachziehstapel",
+      "name": "Vorräte",
+      "layout": "pile",
+      "position": {
+        "x": -270,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "width": 70,
+        "depth": 95,
+        "height": 1
+      }
+    },
+    {
+      "id": "ablage",
+      "name": "Ablage",
+      "layout": "pile",
+      "position": {
+        "x": -270,
+        "y": 0,
+        "z": 120
+      },
+      "size": {
+        "width": 70,
+        "depth": 95,
+        "height": 1
+      }
+    },
+    {
+      "id": "ereignisstapel",
+      "name": "Ereignisse",
+      "layout": "pile",
+      "position": {
+        "x": 270,
+        "y": 0,
+        "z": -120
+      },
+      "size": {
+        "width": 70,
+        "depth": 95,
+        "height": 1
+      }
+    },
+    {
+      "id": "ereignisauslage",
+      "name": "Aktuelles Ereignis",
+      "layout": "row",
+      "position": {
+        "x": 270,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "width": 70,
+        "depth": 95,
+        "height": 1
+      }
+    }
+  ],
+  "hiddenZones": [
+    {
+      "id": "rolle",
+      "name": "Geheime Rolle",
+      "purpose": "role",
+      "seats": "each",
+      "capacity": 1,
+      "countVisibility": "public",
+      "reveal": "game-end"
+    },
+    {
+      "id": "hand",
+      "name": "Handkarten",
+      "purpose": "hand",
+      "seats": "each",
+      "capacity": 8,
+      "countVisibility": "public",
+      "reveal": "owner-choice"
+    }
+  ],
+  "statusTokens": [
+    {
+      "id": "nebel",
+      "name": "Nebel",
+      "description": "Hier ist gerade nichts zu sehen.",
+      "color": "#6b7a87",
+      "attachTo": [
+        "zone",
+        "object"
+      ],
+      "maxStack": 1
+    },
+    {
+      "id": "erschoepft",
+      "name": "Erschöpft",
+      "color": "#a33b2f",
+      "attachTo": [
+        "seat"
+      ],
+      "maxStack": 1
+    }
+  ],
+  "counters": [
+    {
+      "id": "brennstoff",
+      "name": "Brennstoff",
+      "scope": "table",
+      "display": "bar",
+      "visibility": "public",
+      "min": 0,
+      "max": 12,
+      "initial": 8,
+      "color": "#e4a72c",
+      "autoStep": {
+        "on": "round-end",
+        "by": -1
+      },
+      "thresholds": [
+        {
+          "value": 0,
+          "label": "Erloschen",
+          "color": "#a33b2f"
+        },
+        {
+          "value": 3,
+          "label": "Flackert"
+        },
+        {
+          "value": 6,
+          "label": "Brennt hell"
+        }
+      ]
+    },
+    {
+      "id": "stunden",
+      "name": "Stunden bis zum Morgen",
+      "scope": "table",
+      "display": "timer",
+      "visibility": "public",
+      "min": 0,
+      "max": 8,
+      "initial": 6,
+      "autoStep": {
+        "on": "round-end",
+        "by": -1
+      }
+    },
+    {
+      "id": "kraft",
+      "name": "Kraft",
+      "scope": "seat",
+      "display": "track",
+      "visibility": "public",
+      "min": 0,
+      "max": 5,
+      "initial": 3
+    },
+    {
+      "id": "schmuggelgut",
+      "name": "Schmuggelgut",
+      "scope": "seat",
+      "display": "number",
+      "visibility": "owner",
+      "min": 0,
+      "max": 9,
+      "initial": 0
+    }
+  ],
+  "phases": [
+    {
+      "id": "ereignis",
+      "name": "Ereignis"
+    },
+    {
+      "id": "aktion",
+      "name": "Aktion"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ruhige-nacht",
+      "name": "Ruhige Nacht",
+      "description": "Zum Kennenlernen.",
+      "placements": [
+        {
+          "id": "insel",
+          "componentId": "spielplan",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "locked": true
+        },
+        {
+          "id": "boot",
+          "componentId": "boot",
+          "position": {
+            "x": -120,
+            "y": 3,
+            "z": 40
+          }
+        },
+        {
+          "id": "wetterwuerfel",
+          "componentId": "wetterwuerfel",
+          "position": {
+            "x": 230,
+            "y": 0,
+            "z": 150
+          }
+        },
+        {
+          "id": "fass-1",
+          "componentId": "fass",
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-2",
+          "componentId": "fass",
+          "position": {
+            "x": 80,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-3",
+          "componentId": "fass",
+          "position": {
+            "x": 110,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-4",
+          "componentId": "fass",
+          "position": {
+            "x": 140,
+            "y": 0,
+            "z": 170
+          }
+        }
+      ],
+      "deckSetups": [
+        {
+          "deckId": "rollen",
+          "zoneId": "rollenstapel",
+          "shuffle": true
+        },
+        {
+          "deckId": "vorraete",
+          "zoneId": "nachziehstapel",
+          "shuffle": true
+        }
+      ],
+      "eventPools": [
+        {
+          "id": "nachtereignisse",
+          "name": "Nachtereignisse",
+          "deckId": "ereignisse",
+          "zoneId": "ereignisstapel",
+          "targetZoneId": "ereignisauslage",
+          "shuffle": true,
+          "trigger": "round-start",
+          "drawCount": 1
+        }
+      ],
+      "deals": [
+        {
+          "deckId": "rollen",
+          "hiddenZoneId": "rolle",
+          "count": 1
+        },
+        {
+          "deckId": "vorraete",
+          "hiddenZoneId": "hand",
+          "count": 2
+        }
+      ],
+      "counterOverrides": [],
+      "initialStatusTokens": []
+    },
+    {
+      "id": "sturmnacht",
+      "name": "Sturmnacht",
+      "description": "Wenig Brennstoff, viel Wetter.",
+      "players": {
+        "min": 3,
+        "max": 4
+      },
+      "placements": [
+        {
+          "id": "insel",
+          "componentId": "spielplan",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "locked": true
+        },
+        {
+          "id": "boot",
+          "componentId": "boot",
+          "position": {
+            "x": -120,
+            "y": 3,
+            "z": 40
+          }
+        },
+        {
+          "id": "wetterwuerfel",
+          "componentId": "wetterwuerfel",
+          "position": {
+            "x": 230,
+            "y": 0,
+            "z": 150
+          }
+        },
+        {
+          "id": "fass-1",
+          "componentId": "fass",
+          "position": {
+            "x": 50,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-2",
+          "componentId": "fass",
+          "position": {
+            "x": 80,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-3",
+          "componentId": "fass",
+          "position": {
+            "x": 110,
+            "y": 0,
+            "z": 170
+          }
+        },
+        {
+          "id": "fass-4",
+          "componentId": "fass",
+          "position": {
+            "x": 140,
+            "y": 0,
+            "z": 170
+          }
+        }
+      ],
+      "deckSetups": [
+        {
+          "deckId": "rollen",
+          "zoneId": "rollenstapel",
+          "shuffle": true
+        },
+        {
+          "deckId": "vorraete",
+          "zoneId": "nachziehstapel",
+          "shuffle": true
+        }
+      ],
+      "eventPools": [
+        {
+          "id": "nachtereignisse",
+          "name": "Nachtereignisse",
+          "deckId": "ereignisse",
+          "zoneId": "ereignisstapel",
+          "targetZoneId": "ereignisauslage",
+          "shuffle": true,
+          "trigger": "round-start",
+          "drawCount": 1,
+          "cards": [
+            {
+              "componentId": "nebelbank",
+              "count": 3
+            },
+            {
+              "componentId": "sturmboe",
+              "count": 3
+            },
+            {
+              "componentId": "ruhige-see",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "deckId": "rollen",
+          "hiddenZoneId": "rolle",
+          "count": 1
+        },
+        {
+          "deckId": "vorraete",
+          "hiddenZoneId": "hand",
+          "count": 2
+        }
+      ],
+      "counterOverrides": [
+        {
+          "counterId": "brennstoff",
+          "value": 6
+        }
+      ],
+      "initialStatusTokens": [
+        {
+          "statusTokenId": "nebel",
+          "target": {
+            "type": "zone",
+            "id": "insel"
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

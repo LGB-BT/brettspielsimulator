@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "tableId": "7d8f0b52-6c1e-4a39-9b7e-2f4c5a6d8e10",
+  "revision": 21,
+  "scope": "seat",
+  "seatId": "nord",
+  "hiddenZones": {
+    "rolle": [
+      {
+        "cardId": "i_fte3kj9JytgtGHsT",
+        "componentId": "mechaniker",
+        "deckId": "rollen"
+      }
+    ],
+    "hand": [
+      {
+        "cardId": "i_QcsZIW2dYMjUMPQl",
+        "componentId": "oel",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_pftb28yepcZViczk",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      }
+    ]
+  },
+  "knownObjects": {},
+  "counters": {
+    "schmuggelgut": 1
+  },
+  "notes": [],
+  "actionLog": [
+    {
+      "seq": 1,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/hiddenZones/rolle",
+          "value": []
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand",
+          "value": []
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/rolle/0",
+          "value": {
+            "cardId": "i_fte3kj9JytgtGHsT",
+            "componentId": "mechaniker",
+            "deckId": "rollen"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/0",
+          "value": {
+            "cardId": "i_kjPoxl8WsC38Qnzi",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/1",
+          "value": {
+            "cardId": "i_HMSiCmpKItm5EOcI",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/counters/schmuggelgut",
+          "value": 0
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/counters/schmuggelgut"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/1"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/0"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/rolle/0"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/rolle"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/2",
+          "value": {
+            "cardId": "i_QcsZIW2dYMjUMPQl",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/3",
+          "value": {
+            "cardId": "i_pftb28yepcZViczk",
+            "componentId": "kiste",
+            "deckId": "vorraete"
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/3"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/2"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/0",
+          "value": {
+            "cardId": "i_kjPoxl8WsC38Qnzi",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/hiddenZones/hand/0"
+        },
+        {
+          "op": "add",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje",
+          "value": "oel"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje"
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/hand/0",
+          "value": {
+            "cardId": "i_HMSiCmpKItm5EOcI",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje",
+          "value": "oel"
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/counters/schmuggelgut",
+          "value": 1
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/counters/schmuggelgut",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

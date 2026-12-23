@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brettspielsimulator.invalid/schemas/v1/table-state.schema.json",
+  "title": "TableState",
+  "description": "Öffentlicher Spielstand (table-state.json). Für alle am Tisch lesbar, daher ohne Identität verdeckter Karten. Diese steht in private-state.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tableId", "revision", "game", "scenarioId", "mode", "status", "turnNumber", "roundNumber", "activeSeatId", "phaseId", "turnDeadline", "seats", "objects", "piles", "hiddenZones", "counters", "statusTokens", "actionLog"],
+  "properties": {
+    "$schema": { "description": "Nur für Editor-Unterstützung.", "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "tableId": { "type": "string", "format": "uuid" },
+    "revision": { "description": "Entspricht seq des letzten Log-Eintrags; dient der Konflikterkennung.", "type": "integer", "minimum": 0 },
+    "game": { "$ref": "#/$defs/GameReference" },
+    "scenarioId": { "$ref": "common.schema.json#/$defs/Id" },
+    "mode": { "description": "Reihum an einem Gerät ('local'), Testtisch mit Einblick in alle Plätze ('sandbox'), gemeinsamer Tisch ('live'). 'async' gibt es nur noch in älteren Partien.", "enum": ["local", "sandbox", "live", "async"] },
+    "status": { "enum": ["setup", "running", "finished"] },
+    "turnNumber": { "description": "Fortlaufende Zugnummer; 0 während des Aufbaus.", "type": "integer", "minimum": 0 },
+    "roundNumber": { "type": "integer", "minimum": 0 },
+    "activeSeatId": { "description": "Wer am Zug ist; null beim Aufbau, nach Spielende oder bei freiem Spiel.", "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+    "phaseId": { "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+    "turnDeadline": { "description": "Zugfrist im asynchronen Spiel.", "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "seats": { "description": "Schlüssel: Seat-ID.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/SeatState" } },
+    "objects": { "description": "Einzelne Objekte auf dem Tisch. Schlüssel: Objekt-ID.", "type": "object", "propertyNames": { "$ref": "#/$defs/InstanceId" }, "additionalProperties": { "$ref": "#/$defs/TableObject" } },
+    "piles": { "description": "Verdeckte Stapel. Schlüssel: Stapel-ID.", "type": "object", "propertyNames": { "$ref": "#/$defs/InstanceId" }, "additionalProperties": { "$ref": "#/$defs/PileState" } },
+    "hiddenZones": { "description": "Seat-ID → Zonen-ID → öffentlich sichtbarer Teil.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/SeatHiddenZones" } },
+    "counters": { "$ref": "#/$defs/CounterState" },
+    "statusTokens": { "$ref": "#/$defs/StatusTokenState" },
+    "actionLog": { "description": "Nur anfügbar, lückenlos ab seq 1. Rücknahmen sind eigene Einträge.", "type": "array", "items": { "$ref": "#/$defs/ActionLogEntry" } }
+  },
+  "$defs": {
+    "InstanceId": {
+      "description": "Undurchsichtige ID eines Exemplars. Darf nichts über das Material verraten und wird beim Mischen und beim Wechsel in oder aus einer verdeckten Zone neu vergeben.",
+      "type": "string",
+      "pattern": "^i_[A-Za-z0-9]{8,32}$"
+    },
+    "GameReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "version": { "$ref": "common.schema.json#/$defs/SemVer" }
+      }
+    },
+    "SeatState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["playerId", "displayName"],
+      "properties": {
+        "playerId": { "description": "Zufällige ID ohne Bezug zur Person, null bei freiem Platz.", "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }] },
+        "displayName": { "description": "Selbst gewählter Anzeigename.", "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 40 }, { "type": "null" }] }
+      }
+    },
+    "TableObject": { "type": "object", "required": ["kind"], "discriminator": { "propertyName": "kind" }, "oneOf": [{ "$ref": "#/$defs/OpenObject" }, { "$ref": "#/$defs/ConcealedObject" }] },
+    "OpenObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "componentId", "position", "rotation", "zoneId", "locked"],
+      "properties": {
+        "kind": { "const": "open" },
+        "componentId": { "$ref": "common.schema.json#/$defs/Id" },
+        "deckId": { "description": "Herkunftsdeck bei Karten; bestimmt die Rückseite.", "$ref": "common.schema.json#/$defs/Id" },
+        "position": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Quaternion" },
+        "zoneId": { "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+        "locked": { "type": "boolean" },
+        "dieValue": { "description": "Oben liegende Seite eines Würfels, 1-basiert.", "type": "integer", "minimum": 1, "maximum": 20 }
+      }
+    },
+    "ConcealedObject": {
+      "description": "Verdeckt liegende Karte. Bewusst ohne componentId: Nur die Rückseite des Decks ist bekannt.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "deckId", "position", "rotation", "zoneId", "locked"],
+      "properties": {
+        "kind": { "const": "concealed" },
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" },
+        "position": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "rotation": { "$ref": "common.schema.json#/$defs/Quaternion" },
+        "zoneId": { "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+        "locked": { "type": "boolean" }
+      }
+    },
+    "PileState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deckId", "zoneId", "eventPoolId", "count"],
+      "properties": {
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" },
+        "zoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "eventPoolId": { "description": "Gesetzt, wenn der Stapel ein Ereignis-Pool ist.", "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+        "count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "SeatHiddenZones": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/HiddenZoneSummary" } },
+    "BackCounts": { "description": "Deck-ID → Anzahl Karten mit dieser Rückseite. Ohne Reihenfolge.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "type": "integer", "minimum": 1 } },
+    "HiddenZoneSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backs"],
+      "properties": {
+        "backs": { "description": "Sichtbare Rückseiten; null, wenn countVisibility 'owner' ist.", "anyOf": [{ "$ref": "#/$defs/BackCounts" }, { "type": "null" }] }
+      }
+    },
+    "CounterValues": { "description": "Zähler-ID → Wert.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "type": "integer" } },
+    "CounterState": {
+      "description": "Nur öffentliche Zähler.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "seats"],
+      "properties": {
+        "table": { "$ref": "#/$defs/CounterValues" },
+        "seats": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/CounterValues" } }
+      }
+    },
+    "TokenCounts": { "description": "Marker-ID → Anzahl.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 99 } },
+    "StatusTokenState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "seats", "zones", "objects"],
+      "properties": {
+        "table": { "$ref": "#/$defs/TokenCounts" },
+        "seats": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/TokenCounts" } },
+        "zones": { "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/TokenCounts" } },
+        "objects": { "type": "object", "propertyNames": { "$ref": "#/$defs/InstanceId" }, "additionalProperties": { "$ref": "#/$defs/TokenCounts" } }
+      }
+    },
+    "SnapshotReference": {
+      "description": "Verweis auf den öffentlichen Stand vor der Aktion. Er wird aus dem Log wiederhergestellt; die Prüfsumme deckt Abweichungen auf (kein Schutz gegen gezielte Fälschung).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "checksum"],
+      "properties": {
+        "revision": { "type": "integer", "minimum": 0 },
+        "checksum": { "type": "string", "pattern": "^[0-9a-f]{14}$" }
+      }
+    },
+    "ActionLogEntry": {
+      "description": "Ein öffentlicher Spielschritt. patch und inversePatch erlauben Replay und Undo ohne erneutes Ausführen der Regeln.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "at", "turnNumber", "seatId", "playerId", "snapshot", "action", "patch", "inversePatch"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "at": { "type": "string", "format": "date-time" },
+        "turnNumber": { "type": "integer", "minimum": 0 },
+        "seatId": { "description": "null bei Systemaktionen.", "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+        "playerId": { "description": "Wer den Platz zu diesem Zeitpunkt besetzt hat; null bei Systemaktionen.", "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }] },
+        "snapshot": { "$ref": "#/$defs/SnapshotReference" },
+        "action": { "$ref": "#/$defs/GameAction" },
+        "patch": { "type": "array", "items": { "$ref": "#/$defs/PublicPatchOperation" } },
+        "inversePatch": { "description": "In genau dieser Reihenfolge anzuwenden.", "type": "array", "items": { "$ref": "#/$defs/PublicPatchOperation" } }
+      }
+    },
+    "PublicPatchPath": {
+      "description": "JSON Pointer. revision, actionLog, Tisch- und Spielkennung sind ausgeschlossen.",
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^/(status|turnNumber|roundNumber|activeSeatId|phaseId|turnDeadline|seats|objects|piles|hiddenZones|counters|statusTokens)(/(?!(__proto__|constructor|prototype)(/|$))[^/]+)*$"
+    },
+    "PublicPatchOperation": {
+      "description": "Teilmenge von RFC 6902.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "value"],
+          "properties": { "op": { "enum": ["add", "replace"] }, "path": { "$ref": "#/$defs/PublicPatchPath" }, "value": {} }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": { "op": { "const": "remove" }, "path": { "$ref": "#/$defs/PublicPatchPath" } }
+        }
+      ]
+    },
+    "GameAction": {
+      "description": "Öffentliche Beschreibung der Aktion. Nennt nie die Identität verdeckter Karten.",
+      "type": "object",
+      "required": ["type"],
+      "discriminator": { "propertyName": "type" },
+      "oneOf": [
+        { "$ref": "#/$defs/SetupAction" },
+        { "$ref": "#/$defs/SeatAction" },
+        { "$ref": "#/$defs/MovePieceAction" },
+        { "$ref": "#/$defs/DrawToHiddenZoneAction" },
+        { "$ref": "#/$defs/PlayCardAction" },
+        { "$ref": "#/$defs/TakeToHiddenZoneAction" },
+        { "$ref": "#/$defs/FlipCardAction" },
+        { "$ref": "#/$defs/ShuffleDeckAction" },
+        { "$ref": "#/$defs/DrawEventAction" },
+        { "$ref": "#/$defs/RollDiceAction" },
+        { "$ref": "#/$defs/UpdateCounterAction" },
+        { "$ref": "#/$defs/SetStatusTokenAction" },
+        { "$ref": "#/$defs/MoveStatusTokenAction" },
+        { "$ref": "#/$defs/SetPhaseAction" },
+        { "$ref": "#/$defs/EndTurnAction" },
+        { "$ref": "#/$defs/FinishGameAction" },
+        { "$ref": "#/$defs/UndoAction" }
+      ]
+    },
+    "EventObjectIds": { "description": "Automatisch aufgedeckte Ereigniskarten.", "type": "array", "items": { "$ref": "#/$defs/InstanceId" } },
+    "SetupAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "scenarioId", "eventObjectIds"],
+      "properties": { "type": { "const": "SETUP" }, "scenarioId": { "$ref": "common.schema.json#/$defs/Id" }, "eventObjectIds": { "$ref": "#/$defs/EventObjectIds" } }
+    },
+    "SeatAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "seatId"],
+      "properties": { "type": { "enum": ["TAKE_SEAT", "LEAVE_SEAT"] }, "seatId": { "$ref": "common.schema.json#/$defs/Id" } }
+    },
+    "MovePieceAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "objectId"],
+      "properties": {
+        "type": { "const": "MOVE_PIECE" },
+        "objectId": { "$ref": "#/$defs/InstanceId" },
+        "carriedObjectIds": { "description": "Mitbewegte Objekte, die darauf lagen.", "type": "array", "items": { "$ref": "#/$defs/InstanceId" } }
+      }
+    },
+    "DrawToHiddenZoneAction": {
+      "description": "Karten vom Stapel in eine eigene verdeckte Zone.",
+      "type": "object", "additionalProperties": false, "required": ["type", "pileId", "hiddenZoneId", "count"],
+      "properties": {
+        "type": { "const": "DRAW_TO_HIDDEN_ZONE" },
+        "pileId": { "$ref": "#/$defs/InstanceId" },
+        "hiddenZoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "count": { "description": "null, wenn die Anzahl geheim ist.", "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] }
+      }
+    },
+    "PlayCardAction": {
+      "description": "Karte aus einer verdeckten Zone auf den Tisch, offen oder verdeckt.",
+      "type": "object", "additionalProperties": false, "required": ["type", "hiddenZoneId", "objectId"],
+      "properties": {
+        "type": { "const": "PLAY_CARD" },
+        "hiddenZoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "objectId": { "$ref": "#/$defs/InstanceId" }
+      }
+    },
+    "TakeToHiddenZoneAction": {
+      "description": "Objekt vom Tisch in eine verdeckte Zone nehmen.",
+      "type": "object", "additionalProperties": false, "required": ["type", "objectId", "hiddenZoneId"],
+      "properties": {
+        "type": { "const": "TAKE_TO_HIDDEN_ZONE" },
+        "objectId": { "$ref": "#/$defs/InstanceId" },
+        "hiddenZoneId": { "$ref": "common.schema.json#/$defs/Id" }
+      }
+    },
+    "FlipCardAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "objectId", "face"],
+      "properties": { "type": { "const": "FLIP_CARD" }, "objectId": { "$ref": "#/$defs/InstanceId" }, "face": { "description": "Seite, die danach oben liegt.", "enum": ["up", "down"] } }
+    },
+    "ShuffleDeckAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "pileId", "collectedObjectIds"],
+      "properties": {
+        "type": { "const": "SHUFFLE_DECK" },
+        "pileId": { "$ref": "#/$defs/InstanceId" },
+        "collectedObjectIds": { "description": "Vorher vom Tisch eingesammelte Karten, z. B. die Ablage.", "type": "array", "items": { "$ref": "#/$defs/InstanceId" } }
+      }
+    },
+    "DrawEventAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "eventPoolId", "objectIds"],
+      "properties": {
+        "type": { "const": "DRAW_EVENT" },
+        "eventPoolId": { "$ref": "common.schema.json#/$defs/Id" },
+        "objectIds": { "$ref": "#/$defs/EventObjectIds" }
+      }
+    },
+    "RollDiceAction": {
+      "description": "Das Ergebnis wird gespeichert, damit Replays unabhängig von der Physik gleich ablaufen.",
+      "type": "object", "additionalProperties": false, "required": ["type", "results"],
+      "properties": {
+        "type": { "const": "ROLL_DICE" },
+        "results": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/RollResult" } }
+      }
+    },
+    "RollResult": {
+      "type": "object", "additionalProperties": false, "required": ["objectId", "value"],
+      "properties": { "objectId": { "$ref": "#/$defs/InstanceId" }, "value": { "type": "integer", "minimum": 1, "maximum": 20 } }
+    },
+    "UpdateCounterAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "counterId", "seatId", "value"],
+      "properties": {
+        "type": { "const": "UPDATE_COUNTER" },
+        "counterId": { "$ref": "common.schema.json#/$defs/Id" },
+        "seatId": { "description": "null bei Tisch-Zählern.", "anyOf": [{ "$ref": "common.schema.json#/$defs/Id" }, { "type": "null" }] },
+        "value": { "description": "Neuer Wert; null, wenn der Zähler geheim ist.", "anyOf": [{ "type": "integer" }, { "type": "null" }] }
+      }
+    },
+    "SetStatusTokenAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "statusTokenId", "target", "count"],
+      "properties": {
+        "type": { "const": "SET_STATUS_TOKEN" },
+        "statusTokenId": { "$ref": "common.schema.json#/$defs/Id" },
+        "target": { "$ref": "#/$defs/StatusTarget" },
+        "count": { "type": "integer", "minimum": 0, "maximum": 99 }
+      }
+    },
+    "MoveStatusTokenAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "statusTokenId", "from", "to"],
+      "properties": {
+        "type": { "const": "MOVE_STATUS_TOKEN" },
+        "statusTokenId": { "$ref": "common.schema.json#/$defs/Id" },
+        "from": { "$ref": "#/$defs/StatusTarget" },
+        "to": { "$ref": "#/$defs/StatusTarget" }
+      }
+    },
+    "StatusTarget": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "table" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "id"], "properties": { "type": { "enum": ["seat", "zone"] }, "id": { "$ref": "common.schema.json#/$defs/Id" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "id"], "properties": { "type": { "const": "object" }, "id": { "$ref": "#/$defs/InstanceId" } } }
+      ]
+    },
+    "SetPhaseAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "phaseId"],
+      "properties": { "type": { "const": "SET_PHASE" }, "phaseId": { "$ref": "common.schema.json#/$defs/Id" } }
+    },
+    "EndTurnAction": {
+      "type": "object", "additionalProperties": false, "required": ["type", "nextSeatId", "eventObjectIds"],
+      "properties": { "type": { "const": "END_TURN" }, "nextSeatId": { "$ref": "common.schema.json#/$defs/Id" }, "eventObjectIds": { "$ref": "#/$defs/EventObjectIds" } }
+    },
+    "FinishGameAction": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "properties": { "type": { "const": "FINISH_GAME" } }
+    },
+    "UndoAction": {
+      "description": "Nimmt einen früheren Eintrag zurück. Redo ist das Zurücknehmen eines Undo.",
+      "type": "object", "additionalProperties": false, "required": ["type", "targetSeq"],
+      "properties": { "type": { "const": "UNDO" }, "targetSeq": { "type": "integer", "minimum": 1 } }
+    }
+  }
+}

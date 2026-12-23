@@ -1,0 +1,1950 @@
+{
+  "schemaVersion": 1,
+  "tableId": "7d8f0b52-6c1e-4a39-9b7e-2f4c5a6d8e10",
+  "revision": 21,
+  "game": {
+    "id": "nacht-am-leuchtturm",
+    "version": "1.1.0"
+  },
+  "scenarioId": "ruhige-nacht",
+  "mode": "async",
+  "status": "finished",
+  "turnNumber": 4,
+  "roundNumber": 2,
+  "activeSeatId": null,
+  "phaseId": "ereignis",
+  "turnDeadline": null,
+  "seats": {
+    "nord": {
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "displayName": "Person 1"
+    },
+    "ost": {
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "displayName": "Person 2"
+    },
+    "sued": {
+      "playerId": "33333333-1111-4111-8111-333333333333",
+      "displayName": "Person 3"
+    },
+    "west": {
+      "playerId": null,
+      "displayName": null
+    }
+  },
+  "objects": {
+    "i_S5hCC0iwYvyB68m2": {
+      "kind": "open",
+      "componentId": "spielplan",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": "insel",
+      "locked": true
+    },
+    "i_6XCX3D65i504BInf": {
+      "kind": "open",
+      "componentId": "boot",
+      "position": {
+        "x": 10,
+        "y": 4,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 0
+      },
+      "zoneId": "insel",
+      "locked": false
+    },
+    "i_i6EamczmORRtNfE4": {
+      "kind": "open",
+      "componentId": "wetterwuerfel",
+      "position": {
+        "x": 230,
+        "y": 0,
+        "z": 150
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": null,
+      "locked": false,
+      "dieValue": 4
+    },
+    "i_k7jTnxbvKdxXOC91": {
+      "kind": "open",
+      "componentId": "fass",
+      "position": {
+        "x": 50,
+        "y": 0,
+        "z": 170
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": null,
+      "locked": false
+    },
+    "i_1NNpf9KWegk5AEhY": {
+      "kind": "open",
+      "componentId": "fass",
+      "position": {
+        "x": 80,
+        "y": 0,
+        "z": 170
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": null,
+      "locked": false
+    },
+    "i_sgpzFNpnDNMzqTgh": {
+      "kind": "open",
+      "componentId": "fass",
+      "position": {
+        "x": 110,
+        "y": 0,
+        "z": 170
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": null,
+      "locked": false
+    },
+    "i_5jDbv2BrSk0ijGq3": {
+      "kind": "open",
+      "componentId": "fass",
+      "position": {
+        "x": 140,
+        "y": 0,
+        "z": 170
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": null,
+      "locked": false
+    },
+    "i_uyWUuRTRXOE5pWaa": {
+      "kind": "open",
+      "componentId": "nebelbank",
+      "deckId": "ereignisse",
+      "position": {
+        "x": 266.5,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": "ereignisauslage",
+      "locked": false
+    },
+    "i_tbWcN7UzkY5tuAS3": {
+      "kind": "open",
+      "componentId": "ruhige-see",
+      "deckId": "ereignisse",
+      "position": {
+        "x": 273.5,
+        "y": 0.3,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": "ereignisauslage",
+      "locked": false
+    },
+    "i_Coj9EqLNZeyJ9kxC": {
+      "kind": "open",
+      "componentId": "sturmboe",
+      "deckId": "ereignisse",
+      "position": {
+        "x": 273.5,
+        "y": 0.6,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "zoneId": "ereignisauslage",
+      "locked": false
+    }
+  },
+  "piles": {
+    "i_yhWFaHm9YAIsoCvK": {
+      "deckId": "rollen",
+      "zoneId": "rollenstapel",
+      "eventPoolId": null,
+      "count": 1
+    },
+    "i_CAoWWaTudxPZokSQ": {
+      "deckId": "vorraete",
+      "zoneId": "nachziehstapel",
+      "eventPoolId": null,
+      "count": 13
+    },
+    "i_z7289ZXACNWeClQl": {
+      "deckId": "ereignisse",
+      "zoneId": "ereignisstapel",
+      "eventPoolId": "nachtereignisse",
+      "count": 7
+    }
+  },
+  "hiddenZones": {
+    "nord": {
+      "rolle": {
+        "backs": {
+          "rollen": 1
+        }
+      },
+      "hand": {
+        "backs": {
+          "vorraete": 2
+        }
+      }
+    },
+    "ost": {
+      "rolle": {
+        "backs": {
+          "rollen": 1
+        }
+      },
+      "hand": {
+        "backs": {
+          "vorraete": 3
+        }
+      }
+    },
+    "sued": {
+      "rolle": {
+        "backs": {
+          "rollen": 1
+        }
+      },
+      "hand": {
+        "backs": {
+          "vorraete": 2
+        }
+      }
+    }
+  },
+  "counters": {
+    "table": {
+      "brennstoff": 9,
+      "stunden": 5
+    },
+    "seats": {
+      "nord": {
+        "kraft": 3
+      },
+      "ost": {
+        "kraft": 3
+      },
+      "sued": {
+        "kraft": 3
+      }
+    }
+  },
+  "statusTokens": {
+    "table": {},
+    "seats": {},
+    "zones": {
+      "insel": {
+        "nebel": 1
+      }
+    },
+    "objects": {}
+  },
+  "actionLog": [
+    {
+      "seq": 1,
+      "at": "2026-12-23T18:00:00.000Z",
+      "turnNumber": 0,
+      "seatId": null,
+      "playerId": null,
+      "snapshot": {
+        "revision": 0,
+        "checksum": "187214ef733b8a"
+      },
+      "action": {
+        "type": "SETUP",
+        "scenarioId": "ruhige-nacht",
+        "eventObjectIds": [
+          "i_uyWUuRTRXOE5pWaa"
+        ]
+      },
+      "patch": [
+        {
+          "op": "add",
+          "path": "/objects/i_S5hCC0iwYvyB68m2",
+          "value": {
+            "kind": "open",
+            "componentId": "spielplan",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "insel",
+            "locked": true
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_6XCX3D65i504BInf",
+          "value": {
+            "kind": "open",
+            "componentId": "boot",
+            "position": {
+              "x": -120,
+              "y": 3,
+              "z": 40
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "insel",
+            "locked": false
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_i6EamczmORRtNfE4",
+          "value": {
+            "kind": "open",
+            "componentId": "wetterwuerfel",
+            "position": {
+              "x": 230,
+              "y": 0,
+              "z": 150
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": null,
+            "locked": false,
+            "dieValue": 1
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_k7jTnxbvKdxXOC91",
+          "value": {
+            "kind": "open",
+            "componentId": "fass",
+            "position": {
+              "x": 50,
+              "y": 0,
+              "z": 170
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": null,
+            "locked": false
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_1NNpf9KWegk5AEhY",
+          "value": {
+            "kind": "open",
+            "componentId": "fass",
+            "position": {
+              "x": 80,
+              "y": 0,
+              "z": 170
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": null,
+            "locked": false
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_sgpzFNpnDNMzqTgh",
+          "value": {
+            "kind": "open",
+            "componentId": "fass",
+            "position": {
+              "x": 110,
+              "y": 0,
+              "z": 170
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": null,
+            "locked": false
+          }
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_5jDbv2BrSk0ijGq3",
+          "value": {
+            "kind": "open",
+            "componentId": "fass",
+            "position": {
+              "x": 140,
+              "y": 0,
+              "z": 170
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": null,
+            "locked": false
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK",
+          "value": {
+            "deckId": "rollen",
+            "zoneId": "rollenstapel",
+            "eventPoolId": null,
+            "count": 4
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ",
+          "value": {
+            "deckId": "vorraete",
+            "zoneId": "nachziehstapel",
+            "eventPoolId": null,
+            "count": 20
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl",
+          "value": {
+            "deckId": "ereignisse",
+            "zoneId": "ereignisstapel",
+            "eventPoolId": "nachtereignisse",
+            "count": 10
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/nord",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/nord/rolle",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/nord/hand",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/ost",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/ost/rolle",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/ost/hand",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/sued",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/sued/rolle",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/sued/hand",
+          "value": {
+            "backs": {}
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/nord/rolle/backs/rollen",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/ost/rolle/backs/rollen",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/sued/rolle/backs/rollen",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 18
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 16
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/ost/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/ost/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 14
+        },
+        {
+          "op": "add",
+          "path": "/hiddenZones/sued/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/sued/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/nord",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/ost",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/sued",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/counters/table/brennstoff",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "path": "/counters/table/stunden",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/nord/kraft",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/ost/kraft",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "/counters/seats/sued/kraft",
+          "value": 3
+        },
+        {
+          "op": "replace",
+          "path": "/status",
+          "value": "running"
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/roundNumber",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "nord"
+        },
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": "ereignis"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 9
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_uyWUuRTRXOE5pWaa",
+          "value": {
+            "kind": "open",
+            "componentId": "nebelbank",
+            "deckId": "ereignisse",
+            "position": {
+              "x": 266.5,
+              "y": 0,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ereignisauslage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_uyWUuRTRXOE5pWaa"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 10
+        },
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/roundNumber",
+          "value": 0
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 0
+        },
+        {
+          "op": "replace",
+          "path": "/status",
+          "value": "setup"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/sued/kraft"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/ost/kraft"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/nord/kraft"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/table/stunden"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/table/brennstoff"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/sued"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/ost"
+        },
+        {
+          "op": "remove",
+          "path": "/counters/seats/nord"
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/sued/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/sued/hand/backs/vorraete"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 16
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/ost/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/ost/hand/backs/vorraete"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 18
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 1
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/nord/hand/backs/vorraete"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 20
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/sued/rolle/backs/rollen"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 2
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/ost/rolle/backs/rollen"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 3
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/nord/rolle/backs/rollen"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/count",
+          "value": 4
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/sued/hand"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/sued/rolle"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/sued"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/ost/hand"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/ost/rolle"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/ost"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/nord/hand"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/nord/rolle"
+        },
+        {
+          "op": "remove",
+          "path": "/hiddenZones/nord"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_5jDbv2BrSk0ijGq3"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_sgpzFNpnDNMzqTgh"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_1NNpf9KWegk5AEhY"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_k7jTnxbvKdxXOC91"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_i6EamczmORRtNfE4"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_6XCX3D65i504BInf"
+        },
+        {
+          "op": "remove",
+          "path": "/objects/i_S5hCC0iwYvyB68m2"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-23T18:01:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 1,
+        "checksum": "188db741f0909a"
+      },
+      "action": {
+        "type": "SET_PHASE",
+        "phaseId": "aktion"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": "aktion"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": "ereignis"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-23T18:02:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 2,
+        "checksum": "1fd64e735cbe66"
+      },
+      "action": {
+        "type": "DRAW_TO_HIDDEN_ZONE",
+        "pileId": "i_CAoWWaTudxPZokSQ",
+        "hiddenZoneId": "hand",
+        "count": 2
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 12
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 3
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 4
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 3
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 14
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-23T18:03:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 3,
+        "checksum": "121bd9a26fcc7b"
+      },
+      "action": {
+        "type": "PLAY_CARD",
+        "hiddenZoneId": "hand",
+        "objectId": "i_c6v2DyhlewG3nHs0"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_c6v2DyhlewG3nHs0",
+          "value": {
+            "kind": "open",
+            "componentId": "oel",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_c6v2DyhlewG3nHs0"
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-23T18:04:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 4,
+        "checksum": "16a166cb84c233"
+      },
+      "action": {
+        "type": "PLAY_CARD",
+        "hiddenZoneId": "hand",
+        "objectId": "i_VROcMYZZ9nCWezje"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_VROcMYZZ9nCWezje",
+          "value": {
+            "kind": "concealed",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_VROcMYZZ9nCWezje"
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/nord/hand/backs/vorraete",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-23T18:05:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 5,
+        "checksum": "045b9295188ac1"
+      },
+      "action": {
+        "type": "FLIP_CARD",
+        "objectId": "i_c6v2DyhlewG3nHs0",
+        "face": "down"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_c6v2DyhlewG3nHs0",
+          "value": {
+            "kind": "concealed",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_c6v2DyhlewG3nHs0",
+          "value": {
+            "kind": "open",
+            "componentId": "oel",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-23T18:06:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 6,
+        "checksum": "02d5c2eb1f751e"
+      },
+      "action": {
+        "type": "FLIP_CARD",
+        "objectId": "i_VROcMYZZ9nCWezje",
+        "face": "up"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_VROcMYZZ9nCWezje",
+          "value": {
+            "kind": "open",
+            "componentId": "oel",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_VROcMYZZ9nCWezje",
+          "value": {
+            "kind": "concealed",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-23T18:07:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 7,
+        "checksum": "18dbec21bb7eb1"
+      },
+      "action": {
+        "type": "UPDATE_COUNTER",
+        "counterId": "brennstoff",
+        "seatId": null,
+        "value": 10
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/counters/table/brennstoff",
+          "value": 10
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/counters/table/brennstoff",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-23T18:08:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 8,
+        "checksum": "1d12daa40343bd"
+      },
+      "action": {
+        "type": "UPDATE_COUNTER",
+        "counterId": "schmuggelgut",
+        "seatId": "nord",
+        "value": null
+      },
+      "patch": [],
+      "inversePatch": []
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-23T18:09:00.000Z",
+      "turnNumber": 1,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 9,
+        "checksum": "09da6b1313437c"
+      },
+      "action": {
+        "type": "END_TURN",
+        "nextSeatId": "ost",
+        "eventObjectIds": []
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 2
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "ost"
+        },
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": "ereignis"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/phaseId",
+          "value": "aktion"
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "nord"
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-23T18:10:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 10,
+        "checksum": "1a0037be2de970"
+      },
+      "action": {
+        "type": "TAKE_TO_HIDDEN_ZONE",
+        "objectId": "i_c6v2DyhlewG3nHs0",
+        "hiddenZoneId": "hand"
+      },
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_c6v2DyhlewG3nHs0"
+        },
+        {
+          "op": "replace",
+          "path": "/hiddenZones/ost/hand/backs/vorraete",
+          "value": 3
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/hiddenZones/ost/hand/backs/vorraete",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_c6v2DyhlewG3nHs0",
+          "value": {
+            "kind": "concealed",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-23T18:11:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 11,
+        "checksum": "16d571fd88be77"
+      },
+      "action": {
+        "type": "ROLL_DICE",
+        "results": [
+          {
+            "objectId": "i_i6EamczmORRtNfE4",
+            "value": 4
+          }
+        ]
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_i6EamczmORRtNfE4/dieValue",
+          "value": 4
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_i6EamczmORRtNfE4/dieValue",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-23T18:12:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 12,
+        "checksum": "0b1a3e797b7336"
+      },
+      "action": {
+        "type": "MOVE_PIECE",
+        "objectId": "i_6XCX3D65i504BInf"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_6XCX3D65i504BInf/position",
+          "value": {
+            "x": 10,
+            "y": 4,
+            "z": 0
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/objects/i_6XCX3D65i504BInf/rotation",
+          "value": {
+            "x": 0,
+            "y": 1,
+            "z": 0,
+            "w": 0
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/objects/i_6XCX3D65i504BInf/rotation",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "op": "replace",
+          "path": "/objects/i_6XCX3D65i504BInf/position",
+          "value": {
+            "x": -120,
+            "y": 3,
+            "z": 40
+          }
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-23T18:13:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 13,
+        "checksum": "1fc7b816cd803d"
+      },
+      "action": {
+        "type": "SET_STATUS_TOKEN",
+        "statusTokenId": "nebel",
+        "target": {
+          "type": "zone",
+          "id": "insel"
+        },
+        "count": 1
+      },
+      "patch": [
+        {
+          "op": "add",
+          "path": "/statusTokens/zones/insel",
+          "value": {}
+        },
+        {
+          "op": "add",
+          "path": "/statusTokens/zones/insel/nebel",
+          "value": 1
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/statusTokens/zones/insel/nebel"
+        },
+        {
+          "op": "remove",
+          "path": "/statusTokens/zones/insel"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-23T18:14:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 14,
+        "checksum": "1466762cc05432"
+      },
+      "action": {
+        "type": "SHUFFLE_DECK",
+        "pileId": "i_CAoWWaTudxPZokSQ",
+        "collectedObjectIds": [
+          "i_VROcMYZZ9nCWezje"
+        ]
+      },
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_VROcMYZZ9nCWezje"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 13
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/count",
+          "value": 12
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_VROcMYZZ9nCWezje",
+          "value": {
+            "kind": "open",
+            "componentId": "oel",
+            "deckId": "vorraete",
+            "position": {
+              "x": -270,
+              "y": 1,
+              "z": 100
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ablage",
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-23T18:15:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 15,
+        "checksum": "1d971b54a5c5f6"
+      },
+      "action": {
+        "type": "DRAW_EVENT",
+        "eventPoolId": "nachtereignisse",
+        "objectIds": [
+          "i_tbWcN7UzkY5tuAS3"
+        ]
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3",
+          "value": {
+            "kind": "open",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse",
+            "position": {
+              "x": 273.5,
+              "y": 0.3,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ereignisauslage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-23T18:16:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 16,
+        "checksum": "01be7d6bcf1b12"
+      },
+      "action": {
+        "type": "UNDO",
+        "targetSeq": 16
+      },
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 9
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3",
+          "value": {
+            "kind": "open",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse",
+            "position": {
+              "x": 273.5,
+              "y": 0.3,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ereignisauslage",
+            "locked": false
+          }
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-23T18:17:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 17,
+        "checksum": "1e1999a31777a4"
+      },
+      "action": {
+        "type": "UNDO",
+        "targetSeq": 17
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3",
+          "value": {
+            "kind": "open",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse",
+            "position": {
+              "x": 273.5,
+              "y": 0.3,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ereignisauslage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_tbWcN7UzkY5tuAS3"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-23T18:18:00.000Z",
+      "turnNumber": 2,
+      "seatId": "ost",
+      "playerId": "22222222-1111-4111-8111-222222222222",
+      "snapshot": {
+        "revision": 18,
+        "checksum": "1394295cf1dc37"
+      },
+      "action": {
+        "type": "END_TURN",
+        "nextSeatId": "sued",
+        "eventObjectIds": []
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 3
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "sued"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "ost"
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-23T18:19:00.000Z",
+      "turnNumber": 3,
+      "seatId": "sued",
+      "playerId": "33333333-1111-4111-8111-333333333333",
+      "snapshot": {
+        "revision": 19,
+        "checksum": "04debb0c62ac26"
+      },
+      "action": {
+        "type": "END_TURN",
+        "nextSeatId": "nord",
+        "eventObjectIds": [
+          "i_Coj9EqLNZeyJ9kxC"
+        ]
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/counters/table/brennstoff",
+          "value": 9
+        },
+        {
+          "op": "replace",
+          "path": "/counters/table/stunden",
+          "value": 5
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 4
+        },
+        {
+          "op": "replace",
+          "path": "/roundNumber",
+          "value": 2
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "nord"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 7
+        },
+        {
+          "op": "add",
+          "path": "/objects/i_Coj9EqLNZeyJ9kxC",
+          "value": {
+            "kind": "open",
+            "componentId": "sturmboe",
+            "deckId": "ereignisse",
+            "position": {
+              "x": 273.5,
+              "y": 0.6,
+              "z": 0
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "zoneId": "ereignisauslage",
+            "locked": false
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/objects/i_Coj9EqLNZeyJ9kxC"
+        },
+        {
+          "op": "replace",
+          "path": "/piles/i_z7289ZXACNWeClQl/count",
+          "value": 8
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "sued"
+        },
+        {
+          "op": "replace",
+          "path": "/roundNumber",
+          "value": 1
+        },
+        {
+          "op": "replace",
+          "path": "/turnNumber",
+          "value": 3
+        },
+        {
+          "op": "replace",
+          "path": "/counters/table/stunden",
+          "value": 6
+        },
+        {
+          "op": "replace",
+          "path": "/counters/table/brennstoff",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-23T18:20:00.000Z",
+      "turnNumber": 4,
+      "seatId": "nord",
+      "playerId": "11111111-1111-4111-8111-111111111111",
+      "snapshot": {
+        "revision": 20,
+        "checksum": "1112278bd0ba85"
+      },
+      "action": {
+        "type": "FINISH_GAME"
+      },
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/status",
+          "value": "finished"
+        },
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": null
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/activeSeatId",
+          "value": "nord"
+        },
+        {
+          "op": "replace",
+          "path": "/status",
+          "value": "running"
+        }
+      ]
+    }
+  ]
+}

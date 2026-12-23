@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brettspielsimulator.invalid/schemas/v1/game.manifest.schema.json",
+  "title": "GameManifest",
+  "description": "Beschreibt ein Spielpaket (game.manifest.json). Rein deklarativ: enthält weder Code noch externe Adressen für Assets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "version", "language", "authors", "license", "players", "seats", "assets", "components", "decks", "zones", "hiddenZones", "statusTokens", "counters", "scenarios"],
+  "properties": {
+    "$schema": { "description": "Nur für Editor-Unterstützung.", "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "common.schema.json#/$defs/Id" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "language": { "description": "Sprache nach BCP 47, z. B. de oder en-GB.", "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+    "authors": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 120 } },
+    "license": { "$ref": "#/$defs/License" },
+    "players": { "$ref": "#/$defs/PlayerRange" },
+    "seats": { "description": "Sitzplätze in Zugreihenfolge.", "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/SeatDefinition" } },
+    "assets": { "$ref": "#/$defs/Assets" },
+    "components": { "description": "Alle Spielmaterial-Typen.", "type": "array", "items": { "$ref": "#/$defs/Component" } },
+    "decks": { "description": "Kartensätze: Aktions-, Rollen-, Ziel- oder Ereigniskarten.", "type": "array", "items": { "$ref": "#/$defs/DeckDefinition" } },
+    "zones": { "description": "Öffentliche Bereiche auf dem Tisch.", "type": "array", "items": { "$ref": "#/$defs/ZoneDefinition" } },
+    "hiddenZones": { "description": "Verdeckte Bereiche. Jeder ist an Sitzplätze gebunden.", "type": "array", "items": { "$ref": "#/$defs/HiddenZoneDefinition" } },
+    "statusTokens": { "description": "Frei definierbare Zustandsmarker.", "type": "array", "items": { "$ref": "#/$defs/StatusTokenDefinition" } },
+    "counters": { "description": "Zahlenwerte: Ressourcen, Leisten, Runden-Timer.", "type": "array", "items": { "$ref": "#/$defs/CounterDefinition" } },
+    "phases": { "description": "Optionale Phasen eines Zuges, in Reihenfolge.", "type": "array", "items": { "$ref": "#/$defs/PhaseDefinition" } },
+    "scenarios": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ScenarioDefinition" } }
+  },
+  "$defs": {
+    "License": {
+      "description": "Lizenz des Spielpakets. Pflichtangabe; gilt für alle Inhalte ohne eigene Lizenzangabe.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx", "holder"],
+      "properties": {
+        "spdx": { "description": "SPDX-Kennung, z. B. CC-BY-4.0, oder LicenseRef-<Name> für eigene Bedingungen.", "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.+() -]{0,99}$" },
+        "holder": { "description": "Rechteinhaber.", "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "attribution": { "description": "Gewünschter Namensnennungstext.", "type": "string", "maxLength": 500 }
+      }
+    },
+    "PlayerRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "max": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "SeatDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "color"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "color": { "$ref": "common.schema.json#/$defs/Color" }
+      }
+    },
+    "Assets": {
+      "description": "Dateien des Pakets. Pfade sind relativ zum Paketordner; URLs und '..' sind nicht möglich.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["images", "models"],
+      "properties": {
+        "images": { "description": "2D-Assets.", "type": "array", "items": { "$ref": "#/$defs/ImageAsset" } },
+        "models": { "description": "3D-Assets, nur in sich geschlossene GLB-Dateien.", "type": "array", "items": { "$ref": "#/$defs/ModelAsset" } }
+      }
+    },
+    "ImageAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "path": { "type": "string", "maxLength": 200, "pattern": "^assets/([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.(png|jpg|jpeg|webp|avif|svg)$" },
+        "alt": { "description": "Alternativtext für Barrierefreiheit.", "type": "string", "maxLength": 300 },
+        "license": { "$ref": "#/$defs/License" }
+      }
+    },
+    "ModelAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "path": { "type": "string", "maxLength": 200, "pattern": "^assets/([A-Za-z0-9_][A-Za-z0-9_.-]*/)*[A-Za-z0-9_][A-Za-z0-9_.-]*\\.glb$" },
+        "license": { "$ref": "#/$defs/License" }
+      }
+    },
+    "Face": {
+      "description": "Seite einer Karte oder eines Plans. Text wird im 2D-Layer scharf gesetzt und nie als HTML interpretiert.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "imageId": { "$ref": "common.schema.json#/$defs/Id" },
+        "color": { "$ref": "common.schema.json#/$defs/Color" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "footer": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "SizeMm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "depth", "height"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 2000 },
+        "depth": { "type": "number", "exclusiveMinimum": 0, "maximum": 2000 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 500 }
+      }
+    },
+    "Component": {
+      "type": "object",
+      "required": ["kind"],
+      "discriminator": { "propertyName": "kind" },
+      "oneOf": [
+        { "$ref": "#/$defs/CardComponent" },
+        { "$ref": "#/$defs/BoardComponent" },
+        { "$ref": "#/$defs/PieceComponent" },
+        { "$ref": "#/$defs/DieComponent" }
+      ]
+    },
+    "CardComponent": {
+      "description": "Karte. Die Rückseite steht am Deck, damit verdeckte Karten ununterscheidbar sind.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "name", "front"],
+      "properties": {
+        "kind": { "const": "card" },
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "front": { "$ref": "#/$defs/Face" },
+        "tags": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Id" } }
+      }
+    },
+    "BoardComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "name", "face", "size"],
+      "properties": {
+        "kind": { "const": "board" },
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "face": { "$ref": "#/$defs/Face" },
+        "size": { "$ref": "#/$defs/SizeMm" }
+      }
+    },
+    "PieceComponent": {
+      "description": "Figur, Spielstein oder Plättchen: einfache Grundform oder eigenes 3D-Modell.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "name", "shape", "color"],
+      "properties": {
+        "kind": { "const": "piece" },
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "color": { "$ref": "common.schema.json#/$defs/Color" },
+        "shape": { "type": "object", "required": ["type"], "discriminator": { "propertyName": "type" }, "oneOf": [{ "$ref": "#/$defs/PrimitiveShape" }, { "$ref": "#/$defs/ModelShape" }] }
+      }
+    },
+    "PrimitiveShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "primitive", "size"],
+      "properties": {
+        "type": { "const": "primitive" },
+        "primitive": { "enum": ["box", "cylinder", "cone", "sphere", "hexagon", "pawn"] },
+        "size": { "$ref": "#/$defs/SizeMm" }
+      }
+    },
+    "ModelShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "modelId", "scale"],
+      "properties": {
+        "type": { "const": "model" },
+        "modelId": { "$ref": "common.schema.json#/$defs/Id" },
+        "scale": { "description": "Millimeter pro Modelleinheit.", "type": "number", "exclusiveMinimum": 0, "maximum": 10000 }
+      }
+    },
+    "DieComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "name", "sides", "color"],
+      "properties": {
+        "kind": { "const": "die" },
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sides": { "enum": [4, 6, 8, 10, 12, 20] },
+        "color": { "$ref": "common.schema.json#/$defs/Color" },
+        "labels": { "description": "Eigene Beschriftung, ein Eintrag je Seite.", "type": "array", "items": { "type": "string", "maxLength": 20 } }
+      }
+    },
+    "CardCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentId", "count"],
+      "properties": {
+        "componentId": { "$ref": "common.schema.json#/$defs/Id" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 200 }
+      }
+    },
+    "DeckDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "back", "cardSize", "cards"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "enum": ["action", "role", "goal", "event", "resource", "other"] },
+        "back": { "$ref": "#/$defs/Face" },
+        "cardSize": { "$ref": "#/$defs/SizeMm" },
+        "cards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CardCount" } }
+      }
+    },
+    "ZoneDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "layout", "position", "size"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "layout": { "enum": ["free", "pile", "row", "grid"] },
+        "position": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "size": { "$ref": "#/$defs/SizeMm" }
+      }
+    },
+    "HiddenZoneDefinition": {
+      "description": "Verdeckter Bereich je Sitzplatz. Die Inhalte stehen nie im öffentlichen Spielstand.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "purpose", "seats", "countVisibility", "reveal"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "purpose": { "enum": ["hand", "role", "secret-goal", "custom"] },
+        "seats": { "$ref": "#/$defs/SeatSelection" },
+        "capacity": { "description": "Höchstzahl an Karten. Ohne Angabe unbegrenzt.", "type": "integer", "minimum": 1, "maximum": 500 },
+        "countVisibility": { "description": "Wer die Kartenanzahl sieht.", "enum": ["public", "owner"] },
+        "reveal": { "description": "Wann Inhalte aufgedeckt werden dürfen.", "enum": ["owner-choice", "game-end", "never"] }
+      }
+    },
+    "SeatSelection": {
+      "description": "'each' gilt für jeden besetzten Platz, sonst eine Liste von Seat-IDs.",
+      "oneOf": [
+        { "const": "each" },
+        { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Id" } }
+      ]
+    },
+    "StatusTokenDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "color", "attachTo", "maxStack"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "color": { "$ref": "common.schema.json#/$defs/Color" },
+        "imageId": { "$ref": "common.schema.json#/$defs/Id" },
+        "attachTo": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["table", "seat", "zone", "object"] } },
+        "maxStack": { "description": "Höchstzahl gleicher Marker am selben Ziel.", "type": "integer", "minimum": 1, "maximum": 99 }
+      }
+    },
+    "CounterDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "scope", "display", "visibility", "min", "max", "initial"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "scope": { "description": "Ein Wert für den ganzen Tisch oder je Sitzplatz.", "enum": ["table", "seat"] },
+        "display": { "enum": ["number", "bar", "track", "timer"] },
+        "visibility": { "description": "'owner' hält den Wert im privaten Spielstand; nur mit scope 'seat' erlaubt.", "enum": ["public", "owner"] },
+        "min": { "type": "integer" },
+        "max": { "type": "integer" },
+        "initial": { "type": "integer" },
+        "color": { "$ref": "common.schema.json#/$defs/Color" },
+        "imageId": { "$ref": "common.schema.json#/$defs/Id" },
+        "autoStep": { "$ref": "#/$defs/CounterAutoStep" },
+        "thresholds": { "description": "Beschriftete Stufen, z. B. 'Panik' ab 2.", "type": "array", "items": { "$ref": "#/$defs/CounterThreshold" } }
+      },
+      "if": { "required": ["visibility"], "properties": { "visibility": { "const": "owner" } } },
+      "then": { "properties": { "scope": { "const": "seat" } } }
+    },
+    "CounterAutoStep": {
+      "description": "Automatische Änderung, z. B. für Runden-Timer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on", "by"],
+      "properties": {
+        "on": { "enum": ["turn-end", "round-end"] },
+        "by": { "type": "integer", "not": { "const": 0 } }
+      }
+    },
+    "CounterThreshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "label"],
+      "properties": {
+        "value": { "type": "integer" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "color": { "$ref": "common.schema.json#/$defs/Color" }
+      }
+    },
+    "PhaseDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 }
+      }
+    },
+    "ScenarioDefinition": {
+      "description": "Startaufstellung. Reihenfolge: Material, Stapel, Ereignis-Pools, Austeilen, Zähler, Marker.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "placements", "deckSetups", "eventPools", "deals", "counterOverrides", "initialStatusTokens"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "players": { "$ref": "#/$defs/PlayerRange" },
+        "placements": { "type": "array", "items": { "$ref": "#/$defs/Placement" } },
+        "deckSetups": { "type": "array", "items": { "$ref": "#/$defs/DeckSetup" } },
+        "eventPools": { "type": "array", "items": { "$ref": "#/$defs/EventPool" } },
+        "deals": { "type": "array", "items": { "$ref": "#/$defs/Deal" } },
+        "counterOverrides": { "type": "array", "items": { "$ref": "#/$defs/CounterOverride" } },
+        "initialStatusTokens": { "type": "array", "items": { "$ref": "#/$defs/InitialStatusToken" } }
+      }
+    },
+    "Placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "componentId", "position"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "componentId": { "$ref": "common.schema.json#/$defs/Id" },
+        "position": { "$ref": "common.schema.json#/$defs/Vec3" },
+        "rotationDeg": { "description": "Drehung um die Hochachse in Grad.", "type": "number", "minimum": -360, "maximum": 360 },
+        "zoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "seatId": { "description": "Nur aufbauen, wenn dieser Platz besetzt ist, z. B. die Figur einer Person.", "$ref": "common.schema.json#/$defs/Id" },
+        "locked": { "description": "Unverrückbar, z. B. der Spielplan.", "type": "boolean" }
+      }
+    },
+    "DeckSetup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deckId", "zoneId", "shuffle"],
+      "properties": {
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" },
+        "zoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "shuffle": { "type": "boolean" },
+        "cards": { "description": "Auswahl aus dem Deck für dieses Szenario. Ohne Angabe das ganze Deck.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CardCount" } }
+      }
+    },
+    "EventPool": {
+      "description": "Eigener Ereignisstapel des Szenarios mit Auslöser.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "deckId", "zoneId", "targetZoneId", "shuffle", "trigger", "drawCount"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" },
+        "zoneId": { "description": "Zone des verdeckten Stapels.", "$ref": "common.schema.json#/$defs/Id" },
+        "targetZoneId": { "description": "Zone, in der gezogene Ereignisse offen ausliegen.", "$ref": "common.schema.json#/$defs/Id" },
+        "shuffle": { "type": "boolean" },
+        "trigger": { "enum": ["round-start", "turn-start", "manual"] },
+        "drawCount": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "cards": { "description": "Auswahl aus dem Deck. Ohne Angabe das ganze Deck.", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CardCount" } }
+      }
+    },
+    "Deal": {
+      "description": "Teilt Karten eines aufgebauten Decks in eine verdeckte Zone aus.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deckId", "hiddenZoneId", "count"],
+      "properties": {
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" },
+        "hiddenZoneId": { "$ref": "common.schema.json#/$defs/Id" },
+        "count": { "description": "Karten je Sitzplatz.", "type": "integer", "minimum": 1, "maximum": 100 }
+      }
+    },
+    "CounterOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["counterId", "value"],
+      "properties": {
+        "counterId": { "$ref": "common.schema.json#/$defs/Id" },
+        "seatId": { "description": "Nur für Zähler je Sitzplatz. Ohne Angabe gelten alle Plätze.", "$ref": "common.schema.json#/$defs/Id" },
+        "value": { "type": "integer" }
+      }
+    },
+    "InitialStatusToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statusTokenId", "target", "count"],
+      "properties": {
+        "statusTokenId": { "$ref": "common.schema.json#/$defs/Id" },
+        "target": { "$ref": "#/$defs/InitialStatusTarget" },
+        "count": { "type": "integer", "minimum": 1, "maximum": 99 }
+      }
+    },
+    "InitialStatusTarget": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "table" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "id"],
+          "properties": {
+            "type": { "enum": ["seat", "zone", "placement"] },
+            "id": { "$ref": "common.schema.json#/$defs/Id" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brettspielsimulator.invalid/schemas/v1/common.schema.json",
+  "title": "Common",
+  "description": "Gemeinsame Bausteine von Manifest und Spielstand.",
+  "$defs": {
+    "Id": {
+      "description": "Kennung innerhalb eines Spielpakets (Kleinbuchstaben, Ziffern, Bindestrich).",
+      "type": "string",
+      "pattern": "^(?!constructor$)[a-z][a-z0-9-]{0,63}$"
+    },
+    "SemVer": {
+      "description": "Version nach semver.org, z. B. 1.2.0.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "Color": {
+      "description": "Farbe als #rrggbb.",
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "Vec3": {
+      "description": "Punkt in Millimetern. Ursprung ist die Tischmitte, y zeigt nach oben. Bei Spielmaterial ist die Mitte der Unterseite gemeint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Quaternion": {
+      "description": "Drehung als Einheitsquaternion.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z", "w"],
+      "properties": {
+        "x": { "type": "number", "minimum": -1, "maximum": 1 },
+        "y": { "type": "number", "minimum": -1, "maximum": 1 },
+        "z": { "type": "number", "minimum": -1, "maximum": 1 },
+        "w": { "type": "number", "minimum": -1, "maximum": 1 }
+      }
+    }
+  }
+}

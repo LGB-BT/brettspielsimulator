@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brettspielsimulator.invalid/schemas/v1/command.schema.json",
+  "title": "GameCommand",
+  "description": "Absicht einer Person am Tisch. Die Engine prüft sie und erzeugt daraus einen Log-Eintrag.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "discriminator": {
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/MovePieceCommand"
+    },
+    {
+      "$ref": "#/$defs/FlipCardCommand"
+    },
+    {
+      "$ref": "#/$defs/ShuffleDeckCommand"
+    },
+    {
+      "$ref": "#/$defs/DrawToHiddenZoneCommand"
+    },
+    {
+      "$ref": "#/$defs/PlayCardCommand"
+    },
+    {
+      "$ref": "#/$defs/TakeToHiddenZoneCommand"
+    },
+    {
+      "$ref": "#/$defs/DrawEventCommand"
+    },
+    {
+      "$ref": "#/$defs/RollDiceCommand"
+    },
+    {
+      "$ref": "#/$defs/UpdateCounterCommand"
+    },
+    {
+      "$ref": "#/$defs/SetStatusTokenCommand"
+    },
+    {
+      "$ref": "#/$defs/MoveStatusTokenCommand"
+    },
+    {
+      "$ref": "#/$defs/SetPhaseCommand"
+    },
+    {
+      "$ref": "#/$defs/EndTurnCommand"
+    },
+    {
+      "$ref": "#/$defs/FinishGameCommand"
+    },
+    {
+      "$ref": "#/$defs/UndoCommand"
+    },
+    {
+      "$ref": "#/$defs/RedoCommand"
+    }
+  ],
+  "$defs": {
+    "MovePieceCommand": {
+      "description": "Objekt verschieben oder drehen. Die Zone ergibt sich aus der Position.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "objectId",
+        "position"
+      ],
+      "properties": {
+        "type": {
+          "const": "MOVE_PIECE"
+        },
+        "objectId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        },
+        "position": {
+          "$ref": "common.schema.json#/$defs/Vec3"
+        },
+        "rotation": {
+          "description": "Quaternion beliebiger Länge; die Engine normiert es.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "z",
+            "w"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "w": {
+              "type": "number"
+            }
+          }
+        },
+        "carriedObjectIds": {
+          "description": "Objekte, die darauf liegen und um dieselbe Strecke mitwandern.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "table-state.schema.json#/$defs/InstanceId"
+          }
+        }
+      }
+    },
+    "FlipCardCommand": {
+      "description": "Karte auf dem Tisch umdrehen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "objectId"
+      ],
+      "properties": {
+        "type": {
+          "const": "FLIP_CARD"
+        },
+        "objectId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        }
+      }
+    },
+    "ShuffleDeckCommand": {
+      "description": "Stapel mischen, auf Wunsch samt den Karten desselben Decks aus einer Zone (Ablage).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "pileId"
+      ],
+      "properties": {
+        "type": {
+          "const": "SHUFFLE_DECK"
+        },
+        "pileId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        },
+        "collectFromZoneId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        }
+      }
+    },
+    "DrawToHiddenZoneCommand": {
+      "description": "Karten vom Stapel in die eigene verdeckte Zone ziehen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "pileId",
+        "hiddenZoneId",
+        "count"
+      ],
+      "properties": {
+        "type": {
+          "const": "DRAW_TO_HIDDEN_ZONE"
+        },
+        "pileId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        },
+        "hiddenZoneId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "PlayCardCommand": {
+      "description": "Karte aus der eigenen verdeckten Zone auf den Tisch legen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "hiddenZoneId",
+        "cardId",
+        "position"
+      ],
+      "properties": {
+        "type": {
+          "const": "PLAY_CARD"
+        },
+        "hiddenZoneId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "cardId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        },
+        "position": {
+          "$ref": "common.schema.json#/$defs/Vec3"
+        },
+        "faceDown": {
+          "description": "Verdeckt ablegen. Ohne Angabe offen.",
+          "type": "boolean"
+        }
+      }
+    },
+    "TakeToHiddenZoneCommand": {
+      "description": "Karte vom Tisch in die eigene verdeckte Zone nehmen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "objectId",
+        "hiddenZoneId"
+      ],
+      "properties": {
+        "type": {
+          "const": "TAKE_TO_HIDDEN_ZONE"
+        },
+        "objectId": {
+          "$ref": "table-state.schema.json#/$defs/InstanceId"
+        },
+        "hiddenZoneId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        }
+      }
+    },
+    "DrawEventCommand": {
+      "description": "Ereignis-Pool von Hand auslösen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "eventPoolId"
+      ],
+      "properties": {
+        "type": {
+          "const": "DRAW_EVENT"
+        },
+        "eventPoolId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        }
+      }
+    },
+    "RollDiceCommand": {
+      "description": "Würfeln. Das Ergebnis bestimmt die Engine.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "objectIds"
+      ],
+      "properties": {
+        "type": {
+          "const": "ROLL_DICE"
+        },
+        "objectIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "table-state.schema.json#/$defs/InstanceId"
+          }
+        }
+      }
+    },
+    "UpdateCounterCommand": {
+      "description": "Zähler setzen ('set') oder verändern ('add'). 'add' stoppt an min und max.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "counterId",
+        "seatId",
+        "operation",
+        "amount"
+      ],
+      "properties": {
+        "type": {
+          "const": "UPDATE_COUNTER"
+        },
+        "counterId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "seatId": {
+          "description": "null bei Tisch-Zählern.",
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation": {
+          "enum": [
+            "set",
+            "add"
+          ]
+        },
+        "amount": {
+          "type": "integer"
+        }
+      }
+    },
+    "SetStatusTokenCommand": {
+      "description": "Anzahl eines Markers am Ziel festlegen; 0 entfernt ihn.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "statusTokenId",
+        "target",
+        "count"
+      ],
+      "properties": {
+        "type": {
+          "const": "SET_STATUS_TOKEN"
+        },
+        "statusTokenId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "target": {
+          "$ref": "table-state.schema.json#/$defs/StatusTarget"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        }
+      }
+    },
+    "MoveStatusTokenCommand": {
+      "description": "Einen Marker von einem Ziel auf ein anderes legen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "statusTokenId",
+        "from",
+        "to"
+      ],
+      "properties": {
+        "type": {
+          "const": "MOVE_STATUS_TOKEN"
+        },
+        "statusTokenId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        },
+        "from": {
+          "$ref": "table-state.schema.json#/$defs/StatusTarget"
+        },
+        "to": {
+          "$ref": "table-state.schema.json#/$defs/StatusTarget"
+        }
+      }
+    },
+    "SetPhaseCommand": {
+      "description": "Phase des laufenden Zuges wechseln.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "phaseId"
+      ],
+      "properties": {
+        "type": {
+          "const": "SET_PHASE"
+        },
+        "phaseId": {
+          "$ref": "common.schema.json#/$defs/Id"
+        }
+      }
+    },
+    "EndTurnCommand": {
+      "description": "Eigenen Zug beenden.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "END_TURN"
+        }
+      }
+    },
+    "FinishGameCommand": {
+      "description": "Partie beenden.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "FINISH_GAME"
+        }
+      }
+    },
+    "UndoCommand": {
+      "description": "Die letzte Aktion zurücknehmen, wenn sie die eigene war.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "UNDO"
+        }
+      }
+    },
+    "RedoCommand": {
+      "description": "Die letzte eigene Rücknahme aufheben.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "REDO"
+        }
+      }
+    }
+  }
+}

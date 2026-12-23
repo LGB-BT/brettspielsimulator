@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.glb binary
+*.png binary
+*.webp binary
+*.jpg binary
+src/engine/types/generated.ts linguist-generated
+src/engine/validation/validators.generated.js linguist-generated

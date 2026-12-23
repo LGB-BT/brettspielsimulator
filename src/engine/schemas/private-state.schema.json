@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brettspielsimulator.invalid/schemas/v1/private-state.schema.json",
+  "title": "PrivateState",
+  "description": "Geheimer Teil des Spielstands. Ein Dokument je Sitzplatz (nur für diesen lesbar) und eines für den Server (für niemanden lesbar).",
+  "oneOf": [{ "$ref": "#/$defs/SeatPrivateState" }, { "$ref": "#/$defs/ServerPrivateState" }],
+  "$defs": {
+    "SeatPrivateState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "scope", "tableId", "revision", "seatId", "hiddenZones", "knownObjects", "counters", "notes", "actionLog"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "schemaVersion": { "const": 1 },
+        "scope": { "const": "seat" },
+        "tableId": { "type": "string", "format": "uuid" },
+        "revision": { "description": "Letzte berücksichtigte Revision des öffentlichen Spielstands.", "type": "integer", "minimum": 0 },
+        "seatId": { "$ref": "common.schema.json#/$defs/Id" },
+        "hiddenZones": { "description": "Zonen-ID → eigene Karten.", "type": "object", "propertyNames": { "$ref": "common.schema.json#/$defs/Id" }, "additionalProperties": { "$ref": "#/$defs/PrivateCards" } },
+        "knownObjects": { "$ref": "#/$defs/ObjectIdentities" },
+        "counters": { "$ref": "table-state.schema.json#/$defs/CounterValues" },
+        "notes": { "description": "Notizzettel. Sie gehören nicht zum Spielverlauf und stehen deshalb nicht im Log.", "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/Note" } },
+        "actionLog": { "type": "array", "items": { "$ref": "#/$defs/PrivateLogEntry" } }
+      }
+    },
+    "ServerPrivateState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "scope", "tableId", "revision", "piles", "knownObjects", "actionLog"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "schemaVersion": { "const": 1 },
+        "scope": { "const": "server" },
+        "tableId": { "type": "string", "format": "uuid" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "piles": { "description": "Stapel-ID → Karten, oberste zuerst.", "type": "object", "propertyNames": { "$ref": "table-state.schema.json#/$defs/InstanceId" }, "additionalProperties": { "$ref": "#/$defs/PrivateCards" } },
+        "knownObjects": { "$ref": "#/$defs/ObjectIdentities" },
+        "actionLog": { "type": "array", "items": { "$ref": "#/$defs/PrivateLogEntry" } }
+      }
+    },
+    "Note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "color", "x", "y"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,40}$" },
+        "text": { "type": "string", "maxLength": 2000 },
+        "color": { "enum": ["yellow", "green", "blue", "pink"] },
+        "x": { "description": "Lage im Tischbereich: 0 ist links, 1 ist rechts.", "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "description": "0 ist oben, 1 ist unten.", "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "PrivateCards": { "type": "array", "items": { "$ref": "#/$defs/PrivateCard" } },
+    "PrivateCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cardId", "componentId", "deckId"],
+      "properties": {
+        "cardId": { "$ref": "table-state.schema.json#/$defs/InstanceId" },
+        "componentId": { "$ref": "common.schema.json#/$defs/Id" },
+        "deckId": { "$ref": "common.schema.json#/$defs/Id" }
+      }
+    },
+    "ObjectIdentities": { "description": "Verdeckt auf dem Tisch liegende Objekte, deren Identität hier bekannt ist: Objekt-ID → Material-ID.", "type": "object", "propertyNames": { "$ref": "table-state.schema.json#/$defs/InstanceId" }, "additionalProperties": { "$ref": "common.schema.json#/$defs/Id" } },
+    "PrivateLogEntry": {
+      "description": "Geheime Hälfte eines öffentlichen Log-Eintrags mit derselben seq.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "patch", "inversePatch"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "patch": { "type": "array", "items": { "$ref": "#/$defs/PrivatePatchOperation" } },
+        "inversePatch": { "type": "array", "items": { "$ref": "#/$defs/PrivatePatchOperation" } }
+      }
+    },
+    "PrivatePatchPath": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^/(hiddenZones|piles|knownObjects|counters)(/(?!(__proto__|constructor|prototype)(/|$))[^/]+)*$"
+    },
+    "PrivatePatchOperation": {
+      "description": "Teilmenge von RFC 6902.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "value"],
+          "properties": { "op": { "enum": ["add", "replace"] }, "path": { "$ref": "#/$defs/PrivatePatchPath" }, "value": {} }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path"],
+          "properties": { "op": { "const": "remove" }, "path": { "$ref": "#/$defs/PrivatePatchPath" } }
+        }
+      ]
+    }
+  }
+}

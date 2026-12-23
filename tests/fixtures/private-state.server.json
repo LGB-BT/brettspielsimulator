@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "tableId": "7d8f0b52-6c1e-4a39-9b7e-2f4c5a6d8e10",
+  "revision": 21,
+  "scope": "server",
+  "piles": {
+    "i_yhWFaHm9YAIsoCvK": [
+      {
+        "cardId": "i_gTy7c2eNTzGaGYl6",
+        "componentId": "lotsin",
+        "deckId": "rollen"
+      }
+    ],
+    "i_CAoWWaTudxPZokSQ": [
+      {
+        "cardId": "i_oAUFjb024Ubl5Oyu",
+        "componentId": "tee",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_iUUZ8bvHPG6qbBeb",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_01dVcVNzzohMsxsU",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_YjvoEmxIQGWMQyXf",
+        "componentId": "oel",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_1Akui31LAz3WXJoS",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_6torMgakM3JME520",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_PVikGC1tvqyLDlCf",
+        "componentId": "oel",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_6EqX8IICKIL9sq5I",
+        "componentId": "tee",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_cLumf5Zi8aS3Ja6u",
+        "componentId": "oel",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_YwOSrRraoLr0E96b",
+        "componentId": "tee",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_H3CzlmImlS0rmfxQ",
+        "componentId": "tee",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_fZiA4Sid9hM9npav",
+        "componentId": "tee",
+        "deckId": "vorraete"
+      },
+      {
+        "cardId": "i_9m8FYACT0sAjVLf1",
+        "componentId": "kiste",
+        "deckId": "vorraete"
+      }
+    ],
+    "i_z7289ZXACNWeClQl": [
+      {
+        "cardId": "i_MHUXHsMpSW2PG17K",
+        "componentId": "nebelbank",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_U5o8CvPfXPX4Ba0l",
+        "componentId": "ruhige-see",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_MU9ggB7YE9py4nmk",
+        "componentId": "ruhige-see",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_kQiCu6M1fNuFEPA0",
+        "componentId": "ruhige-see",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_UYjZvhjKd2031teb",
+        "componentId": "nebelbank",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_deb3zKZ6I2pRuAWy",
+        "componentId": "sturmboe",
+        "deckId": "ereignisse"
+      },
+      {
+        "cardId": "i_YTCnkTlkJfyIN36s",
+        "componentId": "sturmboe",
+        "deckId": "ereignisse"
+      }
+    ]
+  },
+  "knownObjects": {},
+  "actionLog": [
+    {
+      "seq": 1,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK",
+          "value": [
+            {
+              "cardId": "i_toMlu58HuPbGQPYi",
+              "componentId": "mechaniker",
+              "deckId": "rollen"
+            },
+            {
+              "cardId": "i_oJDad6ARKWZXxSUA",
+              "componentId": "waerterin",
+              "deckId": "rollen"
+            },
+            {
+              "cardId": "i_sqA9v5zyikLA1nJz",
+              "componentId": "schmugglerin",
+              "deckId": "rollen"
+            },
+            {
+              "cardId": "i_gTy7c2eNTzGaGYl6",
+              "componentId": "lotsin",
+              "deckId": "rollen"
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ",
+          "value": [
+            {
+              "cardId": "i_oeVYybfpo7Vq09On",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_L4lRkNorwxJj2Xa0",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_avUVcYT0gFsMo7NR",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_oDuVXx0qgmOu7JS2",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_uFZX9IKJ21s0oxC9",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_H5JK362ZJ32eaVbP",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_RK05mLyhqInFSoPN",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_HjmbBaQ5rKVNctkU",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_dubbUXGfQd9rSvLt",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_x2CKCAG8NnXZwTlZ",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_iLDSEOQuyCD7bfLS",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_vbXh11svw9eVv5UI",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_vQiV94bMoeLEwTb1",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_2GTdzhyVgQbSjbiZ",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_utsMRcTa5uVwTqir",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_IaGECrfy2t6zX73Z",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_BYknLWOGHdxlH3SK",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_lxZEkhKJx0lra3qS",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_cjzddQzH4MTsMYAC",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_GskLAzJen1PHDWGK",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl",
+          "value": [
+            {
+              "cardId": "i_Cp0RCFIbwSX4kOMA",
+              "componentId": "nebelbank",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_n3QZ5l0nCh0NCHzU",
+              "componentId": "ruhige-see",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_PKzd7DHLCJGnH3pl",
+              "componentId": "sturmboe",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_MHUXHsMpSW2PG17K",
+              "componentId": "nebelbank",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_U5o8CvPfXPX4Ba0l",
+              "componentId": "ruhige-see",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_MU9ggB7YE9py4nmk",
+              "componentId": "ruhige-see",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_kQiCu6M1fNuFEPA0",
+              "componentId": "ruhige-see",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_UYjZvhjKd2031teb",
+              "componentId": "nebelbank",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_deb3zKZ6I2pRuAWy",
+              "componentId": "sturmboe",
+              "deckId": "ereignisse"
+            },
+            {
+              "cardId": "i_YTCnkTlkJfyIN36s",
+              "componentId": "sturmboe",
+              "deckId": "ereignisse"
+            }
+          ]
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl/0",
+          "value": {
+            "cardId": "i_Cp0RCFIbwSX4kOMA",
+            "componentId": "nebelbank",
+            "deckId": "ereignisse"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_H5JK362ZJ32eaVbP",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_uFZX9IKJ21s0oxC9",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_oDuVXx0qgmOu7JS2",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_avUVcYT0gFsMo7NR",
+            "componentId": "tee",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_L4lRkNorwxJj2Xa0",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_oeVYybfpo7Vq09On",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0",
+          "value": {
+            "cardId": "i_sqA9v5zyikLA1nJz",
+            "componentId": "schmugglerin",
+            "deckId": "rollen"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0",
+          "value": {
+            "cardId": "i_oJDad6ARKWZXxSUA",
+            "componentId": "waerterin",
+            "deckId": "rollen"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK/0",
+          "value": {
+            "cardId": "i_toMlu58HuPbGQPYi",
+            "componentId": "mechaniker",
+            "deckId": "rollen"
+          }
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_yhWFaHm9YAIsoCvK"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        },
+        {
+          "op": "remove",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_HjmbBaQ5rKVNctkU",
+            "componentId": "kiste",
+            "deckId": "vorraete"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/piles/i_CAoWWaTudxPZokSQ/0",
+          "value": {
+            "cardId": "i_RK05mLyhqInFSoPN",
+            "componentId": "oel",
+            "deckId": "vorraete"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje",
+          "value": "oel"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/knownObjects/i_c6v2DyhlewG3nHs0",
+          "value": "oel"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_c6v2DyhlewG3nHs0"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/knownObjects/i_VROcMYZZ9nCWezje",
+          "value": "oel"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/knownObjects/i_c6v2DyhlewG3nHs0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/knownObjects/i_c6v2DyhlewG3nHs0",
+          "value": "oel"
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ",
+          "value": [
+            {
+              "cardId": "i_oAUFjb024Ubl5Oyu",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_iUUZ8bvHPG6qbBeb",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_01dVcVNzzohMsxsU",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_YjvoEmxIQGWMQyXf",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_1Akui31LAz3WXJoS",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_6torMgakM3JME520",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_PVikGC1tvqyLDlCf",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_6EqX8IICKIL9sq5I",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_cLumf5Zi8aS3Ja6u",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_YwOSrRraoLr0E96b",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_H3CzlmImlS0rmfxQ",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_fZiA4Sid9hM9npav",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_9m8FYACT0sAjVLf1",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            }
+          ]
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "replace",
+          "path": "/piles/i_CAoWWaTudxPZokSQ",
+          "value": [
+            {
+              "cardId": "i_dubbUXGfQd9rSvLt",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_x2CKCAG8NnXZwTlZ",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_iLDSEOQuyCD7bfLS",
+              "componentId": "oel",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_vbXh11svw9eVv5UI",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_vQiV94bMoeLEwTb1",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_2GTdzhyVgQbSjbiZ",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_utsMRcTa5uVwTqir",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_IaGECrfy2t6zX73Z",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_BYknLWOGHdxlH3SK",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_lxZEkhKJx0lra3qS",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_cjzddQzH4MTsMYAC",
+              "componentId": "tee",
+              "deckId": "vorraete"
+            },
+            {
+              "cardId": "i_GskLAzJen1PHDWGK",
+              "componentId": "kiste",
+              "deckId": "vorraete"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl/0",
+          "value": {
+            "cardId": "i_n3QZ5l0nCh0NCHzU",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "patch": [
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl/0",
+          "value": {
+            "cardId": "i_n3QZ5l0nCh0NCHzU",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse"
+          }
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl/0"
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl/0",
+          "value": {
+            "cardId": "i_n3QZ5l0nCh0NCHzU",
+            "componentId": "ruhige-see",
+            "deckId": "ereignisse"
+          }
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/piles/i_z7289ZXACNWeClQl/0"
+        }
+      ],
+      "inversePatch": [
+        {
+          "op": "add",
+          "path": "/piles/i_z7289ZXACNWeClQl/0",
+          "value": {
+            "cardId": "i_PKzd7DHLCJGnH3pl",
+            "componentId": "sturmboe",
+            "deckId": "ereignisse"
+          }
+        }
+      ]
+    }
+  ]
+}
